@@ -83,7 +83,7 @@ textarea::placeholder{color:var(--mid);opacity:1}
 .cab{position:relative;padding:0 12px 6px;background:linear-gradient(90deg,#dccaa5,#f6eedc 4% 96%,#d6c39c);box-shadow:inset 1px 0 0 var(--gold),inset -1px 0 0 var(--gold),0 14px 18px #3d0e0977}
 .inn{margin-inline:7px;background:linear-gradient(#4a24127a,#4a241200 22px),linear-gradient(90deg,#4a241244,#4a241200 9px calc(100% - 9px),#4a241244),repeating-linear-gradient(90deg,var(--lin) 0 11px,#f7ead4 11px 12px,var(--lin) 12px 15px,#f7ead4 15px 16px)}
 main{padding:24px 14px 24px;min-height:300px}
-.op main{animation:pull .42s cubic-bezier(.3,.85,.25,1)}.op+#fr{animation:push .42s cubic-bezier(.3,.85,.25,1)}
+.slid main{animation:pull .42s cubic-bezier(.3,.85,.25,1)}.slid+#fr{animation:push .42s cubic-bezier(.3,.85,.25,1)}
 @keyframes pull{from{opacity:0;transform:translateY(-26px)}}@keyframes push{from{transform:translateY(-60px)}}
 .fr{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:72px;margin-bottom:9px;border-radius:2px;background:linear-gradient(#fffaf0,#f3e8d1);box-shadow:0 0 0 1px #c9ae76,inset 0 1px 0 #fff,inset 0 -3px 0 #e2d2b0,0 3px 5px #6b4a2455}
 .fr::before{content:"";position:absolute;inset:9px;border:1px solid #c5a566;box-shadow:inset 1px 1px 2px #b3925c55,1px 1px 0 #fff}.fr::after{content:"";position:absolute;inset:14px;border:1px solid #c5a56655}
@@ -98,7 +98,7 @@ h2{font-size:18px;font-weight:700;margin:22px 0 8px}main>h2:first-child{margin-t
 .r{position:relative;display:flex;align-items:center;margin-bottom:9px;padding:0 10px 0 14px;background:var(--paper);border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #c5a56640,0 2px 4px #6b4a2433}
 .r .c{flex:1;text-align:left;padding:10px 0;display:block}
 .r small{display:block;font-size:14px;color:var(--mid)}
-.r .v{display:block;font-size:21px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;max-height:4.2em;overflow:hidden;font-family:"STIX Two Math",system-ui,var(--serif)}
+.r .v{font-size:21px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-family:"STIX Two Math",system-ui,var(--serif)}
 .t0 .r .v{color:#9c3024}.r .c:active{opacity:.55}
 .r .a{flex:none;margin-left:10px;padding:0 13px;background:var(--soft)}
 .pf{flex:none;width:36px;font-size:20px;color:var(--gold)}.pf[aria-pressed=true]{color:var(--red)}.pf+.a{margin-left:2px}
@@ -129,7 +129,7 @@ h2{font-size:18px;font-weight:700;margin:22px 0 8px}main>h2:first-child{margin-t
 #ig i{width:56px;height:56px;border-radius:50%;background:url(donut-sit.webp) 32% 10%/190% no-repeat #e3c096;border:2px solid var(--gold)}#ig b{font-weight:500;align-self:center}
 #ig p{grid-column:1/-1;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.4 system-ui,sans-serif;min-height:63px}
 .big{width:100%;min-height:52px;border-radius:3px;font-size:18px;margin-bottom:12px}.how{padding-left:1.3em;margin:4px 0 0}
-#ib{border:1px solid var(--line);padding:12px;margin-bottom:8px;min-height:170px;display:grid;place-items:center;background:var(--paper)}.pic .bar{position:relative}.pic #ib{position:sticky;top:8px;z-index:4;box-shadow:0 0 0 10px var(--lin)}#m #bk{margin-bottom:8px}#ib.ck{background:repeating-conic-gradient(#e4dac6 0 25%,#f9f4e8 0 50%) 0 0/20px 20px}#ib img{display:block;max-width:100%;max-height:200px}#ib img:not([src]){visibility:hidden}
+#ib{border:1px solid var(--line);padding:12px;margin-bottom:8px;min-height:170px;display:grid;place-items:center;background:var(--paper)}.pic .bar{position:relative;top:0}.pic #ib{position:sticky;top:8px;z-index:4;box-shadow:0 0 0 10px var(--lin)}#m #bk{margin-bottom:8px}#ib.ck{background:repeating-conic-gradient(#e4dac6 0 25%,#f9f4e8 0 50%) 0 0/20px 20px}#ib img{display:block;max-width:100%;max-height:200px}#ib img:not([src]){visibility:hidden}
 .if{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.if button{height:54px;font-size:19px;border-radius:0;background:var(--paper);border:1px solid var(--line)}.if [aria-pressed=true]{background:var(--red);color:#fdf3da;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px #e2bf7a}
 .op{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:15px}label.op input{flex:1;height:44px;margin:0;accent-color:var(--red)}.op output{width:3em;text-align:right}
 .sw{display:flex;flex-wrap:wrap;gap:9px}.sw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);box-shadow:inset 0 0 0 2px #ffffff99}.sw [aria-pressed=true]{outline:2.5px solid var(--red);outline-offset:2px}.cp{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:conic-gradient(#e2574c,#e9b43c,#6fa35e,#4a90b8,#7f6a9c,#d1698f,#e2574c);display:grid;place-items:center;cursor:pointer}.cp::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c,#fdfbf5);border:2px solid #fdfbf5}.cp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}.cp:focus-within{outline:3px solid #2f5d7c;outline-offset:2px}.cp.on{outline:2.5px solid var(--red);outline-offset:2px}
@@ -785,10 +785,12 @@ const sign=()=>{const e=$('sg'),b=e.parentNode,c=getComputedStyle(b),w=b.clientW
   e.textContent=v;const ok=z=>{e.style.fontSize=z+'px';return e.scrollWidth<=w+1&&e.scrollHeight<=h+1};let z=40;
   e.style.whiteSpace='pre';while(z>16&&!ok(z))z--;if(z<=16){z=20;e.style.whiteSpace='pre-wrap';e.style.overflowWrap='anywhere';while(z>13&&!ok(z))z--}};
 // the box grows with the text (up to 8 lines); once stuck to the top only its last two lines stay in view
-const grow=()=>{const y=scrollY,b=t.closest('.bar');t.style.height='80px';const h=Math.min(252,Math.max(80,t.scrollHeight+2));t.style.height=h+'px';t.style.overflowY=t.scrollHeight>h?'auto':'hidden';b.style.setProperty('--more',h-80+'px');if(scrollY!=y)scrollTo(0,y)};
+const grow=()=>{const y=scrollY,b=t.closest('.bar');t.style.paddingTop=t.style.paddingBottom='';t.style.height='0px';const c=t.scrollHeight,h=Math.min(252,Math.max(80,c+2));if(c<60)t.style.paddingTop=t.style.paddingBottom='25px';t.style.height=h+'px';t.style.overflowY=t.scrollHeight>h?'auto':'hidden';b.style.setProperty('--more',h-80+'px');if(scrollY!=y)scrollTo(0,y)};
 const heart=()=>{const e=$('save'),y=!!t.value&&S.saved.includes(t.value);e.textContent=(y?'♥':'♡')+' 收藏';e.setAttribute('aria-pressed',y)};
 const bar=()=>{sign();heart();grow();$('n').textContent=segs(t.value).length+' 字';$('undo').disabled=!hist.length;$('clear').disabled=$('save').disabled=$('copy').disabled=!t.value};
-const row=(name,v,btn,pin)=>{items.push(v);const i=items.length-1;return `<div class="r"><button class="c" data-c="${i}" aria-label="複製 ${esc(name||v)}">${name?`<small>${esc(name)}</small>`:''}<span class="v">${esc(v)}</span></button>${pin?`<button class="pf" data-pf="${esc(name)}" aria-label="釘選 ${esc(name)}" aria-pressed="${S.pinF.includes(name)}">${S.pinF.includes(name)?'★':'☆'}</button>`:''}<button class="a" data-${btn[0]}="${i}">${btn[1]}</button></div>`};
+// cards preview the first lines that have something in them, so blank lines leave no hole
+const peek=v=>v.split('\n').filter(l=>l.replace(/[\s\u2800]/g,'')).join('\n');
+const row=(name,v,btn,pin)=>{items.push(v);const i=items.length-1;return `<div class="r"><button class="c" data-c="${i}" aria-label="複製 ${esc(name||v)}">${name?`<small>${esc(name)}</small>`:''}<span class="v">${esc(peek(v))}</span></button>${pin?`<button class="pf" data-pf="${esc(name)}" aria-label="釘選 ${esc(name)}" aria-pressed="${S.pinF.includes(name)}">${S.pinF.includes(name)?'★':'☆'}</button>`:''}<button class="a" data-${btn[0]}="${i}">${btn[1]}</button></div>`};
 const grid=(a,c='')=>`<div class="g ${c}">${a.map(s=>{items.push(s);return `<button data-s="${items.length-1}">${esc(s)}</button>`}).join('')}</div>`;
 const mode=()=>`<div class="mode">${['點一下複製','點一下插入','點一下釘選'].map((n,i)=>`<button data-m="${i}" aria-pressed="${S.md==i}">${n}</button>`).join('')}</div>`;
 const FRN=['Polices','Rubans','Ornements','Petits mots','Instagram','Mon tiroir','Images'];
@@ -1074,7 +1076,7 @@ const symBody=()=>S.tab==2?cats(SY,S.cat,'cat')+(S.cat=='分隔線'?grid(SY[S.ca
 
 t.addEventListener('input',()=>{if(Date.now()-typing>900)push();typing=Date.now();S.text=last=t.value;readSel();bar();keep();redo()});
 document.addEventListener('selectionchange',()=>{if(document.activeElement!==t)return;const a=String(sel);readSel();if(a!==String(sel))redo()});
-$('tabs').onclick=$('fr').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(+b.dataset.t!=S.tab){const n=$('inn');n.classList.remove('op');void n.offsetWidth;n.classList.add('op')}S.tab=+b.dataset.t;sorting=false;q='';keep();draw();const y=document.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+$('tabs').onclick=$('fr').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(+b.dataset.t!=S.tab){const n=$('inn');n.classList.remove('slid');void n.offsetWidth;n.classList.add('slid')}S.tab=+b.dataset.t;sorting=false;q='';keep();draw();const y=document.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y)};
 // Donut: width, side offset, drop per pose (in % of the button) and what he says
 const POSE={sit:[100],happy:[101],laugh:[92,0],surprised:[94,2],sleep:[104,0,4],belly:[108,0,3]},HI='點貓店長隨機配';let dt,zz;
 const donut=(p,ms,word)=>{const e=$('dn'),[w,x=0,y=0]=POSE[p];clearTimeout(dt);if(!e.src.includes('donut-'+p+'.webp')){e.src='donut-'+p+'.webp';e.style.cssText=`width:${w}%;margin:0 0 ${y}% ${x}%`}
@@ -1083,7 +1085,7 @@ const nap=()=>{clearTimeout(zz);if($('dn').src.includes('sleep'))donut('sit');zz
 for(const x of ['pointerdown','keydown','scroll'])addEventListener(x,nap,{passive:true});nap();
 addEventListener('load',()=>{for(const p in POSE)new Image().src='donut-'+p+'.webp'});
 $('cat').onclick=()=>{extra({z:'roll'});extra({z:'ruse'});play($('cat'));donut('happy',2000,'就配這個！');say('店長配好了，不喜歡可以按復原')};
-document.addEventListener('animationend',e=>{const x=e.target.closest('.cat,.sign,.rc');if(x&&!(x.id=='cat'&&e.animationName=='hop'))x.classList.remove('on');if(e.animationName=='pull')$('inn').classList.remove('op')});
+document.addEventListener('animationend',e=>{const x=e.target.closest('.cat,.sign,.rc');if(x&&!(x.id=='cat'&&e.animationName=='hop'))x.classList.remove('on');if(e.animationName=='pull')$('inn').classList.remove('slid')});
 addEventListener('resize',()=>{sign();grow()});document.fonts?.ready.then(()=>{sign();grow()});
 $('undo').onclick=()=>{if(!hist.length)return;S.text=last=t.value=hist.pop();typing=0;sel=null;t.setSelectionRange(last.length,last.length);bar();keep();redo();play($('sign'))};
 $('clear').onclick=()=>{donut('surprised',2000,'全部清掉了！');set('',0,0);redo();t.focus()};
