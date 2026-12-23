@@ -56,9 +56,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:
 <div class="sign" id="sign" aria-hidden="true"><img src="sign.webp" width="960" height="336" alt=""><div><span id="sg"></span></div></div>
 <button class="cat" id="cat" aria-label="請貓店長隨機搭配字型和裝飾"><img id="dn" src="donut-sit.webp" width="436" height="440" alt=""><i>♥</i></button><p class="tip" id="tip" aria-hidden="true">點貓店長隨機配</p></div></div></header>
 <style>
-.bar{position:sticky;top:0;z-index:5;width:min(100%,748px);margin:auto;padding-inline:7px}
+.bar{position:sticky;top:calc(-1*var(--more,0px));z-index:5;width:min(100%,748px);margin:auto;padding-inline:7px}
 .till{padding:10px 10px 0;border-radius:3px 3px 0 0;background:linear-gradient(115deg,#0000 30%,#c9b79444 31%,#0000 33% 58%,#c9b79438 59%,#0000 62%),linear-gradient(#fffdf7,#f3ead8);box-shadow:inset 0 1px 0 var(--gold),0 9px 14px #4d120c66}
-textarea{display:block;width:100%;height:80px;resize:none;border:1px solid var(--gold);border-radius:3px;background:var(--paper);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #b8924a44;padding:11px 15px;color:var(--ink);font:19px/1.5 var(--serif)}
+textarea{display:block;width:100%;height:80px;max-height:252px;resize:none;border:1px solid var(--gold);border-radius:3px;background:var(--paper);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #b8924a44;padding:11px 15px;color:var(--ink);font:19px/1.5 var(--serif)}
 textarea::placeholder{color:var(--mid);opacity:1}
 .acts{display:flex;align-items:center;gap:2px;padding:7px 0}
 .acts button{flex:none;padding:0 9px;white-space:nowrap}.acts button:disabled{opacity:.45}
@@ -784,8 +784,10 @@ const base=s=>!S.stack&&S.raw&&S.raw.out===s?S.raw.raw:s;
 const sign=()=>{const e=$('sg'),b=e.parentNode,c=getComputedStyle(b),w=b.clientWidth-parseFloat(c.paddingLeft)*2,h=b.clientHeight-parseFloat(c.paddingTop)*2,v=t.value.trim()?t.value.split('\n').filter(l=>l.trim()).slice(0,2).join('\n'):'MR DESIGN';if(w<=0)return;
   e.textContent=v;const ok=z=>{e.style.fontSize=z+'px';return e.scrollWidth<=w+1&&e.scrollHeight<=h+1};let z=40;
   e.style.whiteSpace='pre';while(z>16&&!ok(z))z--;if(z<=16){z=20;e.style.whiteSpace='pre-wrap';e.style.overflowWrap='anywhere';while(z>13&&!ok(z))z--}};
+// the box grows with the text (up to 8 lines); once stuck to the top only its last two lines stay in view
+const grow=()=>{const y=scrollY,b=t.closest('.bar');t.style.height='80px';const h=Math.min(252,Math.max(80,t.scrollHeight+2));t.style.height=h+'px';t.style.overflowY=t.scrollHeight>h?'auto':'hidden';b.style.setProperty('--more',h-80+'px');if(scrollY!=y)scrollTo(0,y)};
 const heart=()=>{const e=$('save'),y=!!t.value&&S.saved.includes(t.value);e.textContent=(y?'♥':'♡')+' 收藏';e.setAttribute('aria-pressed',y)};
-const bar=()=>{sign();heart();$('n').textContent=segs(t.value).length+' 字';$('undo').disabled=!hist.length;$('clear').disabled=$('save').disabled=$('copy').disabled=!t.value};
+const bar=()=>{sign();heart();grow();$('n').textContent=segs(t.value).length+' 字';$('undo').disabled=!hist.length;$('clear').disabled=$('save').disabled=$('copy').disabled=!t.value};
 const row=(name,v,btn,pin)=>{items.push(v);const i=items.length-1;return `<div class="r"><button class="c" data-c="${i}" aria-label="複製 ${esc(name||v)}">${name?`<small>${esc(name)}</small>`:''}<span class="v">${esc(v)}</span></button>${pin?`<button class="pf" data-pf="${esc(name)}" aria-label="釘選 ${esc(name)}" aria-pressed="${S.pinF.includes(name)}">${S.pinF.includes(name)?'★':'☆'}</button>`:''}<button class="a" data-${btn[0]}="${i}">${btn[1]}</button></div>`};
 const grid=(a,c='')=>`<div class="g ${c}">${a.map(s=>{items.push(s);return `<button data-s="${items.length-1}">${esc(s)}</button>`}).join('')}</div>`;
 const mode=()=>`<div class="mode">${['點一下複製','點一下插入','點一下釘選'].map((n,i)=>`<button data-m="${i}" aria-pressed="${S.md==i}">${n}</button>`).join('')}</div>`;
@@ -1082,7 +1084,7 @@ for(const x of ['pointerdown','keydown','scroll'])addEventListener(x,nap,{passiv
 addEventListener('load',()=>{for(const p in POSE)new Image().src='donut-'+p+'.webp'});
 $('cat').onclick=()=>{extra({z:'roll'});extra({z:'ruse'});play($('cat'));donut('happy',2000,'就配這個！');say('店長配好了，不喜歡可以按復原')};
 document.addEventListener('animationend',e=>{const x=e.target.closest('.cat,.sign,.rc');if(x&&!(x.id=='cat'&&e.animationName=='hop'))x.classList.remove('on');if(e.animationName=='pull')$('inn').classList.remove('op')});
-addEventListener('resize',()=>sign());document.fonts?.ready.then(()=>sign());
+addEventListener('resize',()=>{sign();grow()});document.fonts?.ready.then(()=>{sign();grow()});
 $('undo').onclick=()=>{if(!hist.length)return;S.text=last=t.value=hist.pop();typing=0;sel=null;t.setSelectionRange(last.length,last.length);bar();keep();redo();play($('sign'))};
 $('clear').onclick=()=>{donut('surprised',2000,'全部清掉了！');set('',0,0);redo();t.focus()};
 $('copy').onclick=()=>copy(t.value);
