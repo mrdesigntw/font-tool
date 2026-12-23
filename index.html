@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>MR DESIGN 可愛字型符號工具</title>
-<meta name="claude:search" content="MR DESIGN's Traditional Chinese phone tool that turns typed letters and numbers into fancy Unicode fonts and copies cute symbols, kaomoji and dividers with one tap, and keeps line breaks for Instagram bios and captions. Text can be styled in part, decorated, saved and undone. Quiet French vintage look: brick red lines on ivory paper, the title in a thin wavy frame with two small bows, a vase of flowers, cake, teacup and cupcake. The header links to the studio's Instagram and website. Also known as a fancy text generator, Instagram bio font changer or symbol keyboard.">
+<meta name="claude:search" content="MR DESIGN's Traditional Chinese phone tool that turns typed letters and numbers into fancy Unicode fonts and copies cute symbols, kaomoji and dividers with one tap, and keeps line breaks for Instagram bios and captions. It also makes Chinese text pictures, random pairings and bio templates. Text can be styled in part, decorated, saved and undone. Quiet French vintage look: brick red lines on ivory paper, the title in a thin wavy frame with two small bows, a vase of flowers, cake, teacup and cupcake. The header links to the studio's Instagram and website. Also known as a fancy text generator, Instagram bio font changer or symbol keyboard.">
 <meta name="description" content="轉換英數字型、複製可愛符號和顏文字，IG 簡介分行也不會跑掉。">
 <meta property="og:title" content="MR DESIGN 可愛字型符號工具">
 <meta property="og:description" content="轉換英數字型、複製可愛符號和顏文字，IG 簡介分行也不會跑掉。">
@@ -37,7 +37,7 @@ textarea::placeholder{color:var(--mid);opacity:1}
 .acts button:disabled{opacity:.45}
 .acts #copy{background:var(--sun);color:#faf7ef;padding:0 20px;margin-left:auto}
 #n{font-size:14px;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs{display:flex}.tabs button{flex:1 1 auto;padding:0 4px}@media(max-width:374px){.tabs button{font-size:15px;padding:0 2px}}
 .tabs button{border-radius:22px;white-space:nowrap}
 .tabs [aria-selected=true]{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red);font-weight:700}
 </style>
@@ -55,7 +55,7 @@ textarea::placeholder{color:var(--mid);opacity:1}
 <div class="tabs" role="tablist" id="tabs"></div>
 </div></div>
 <style>
-main{padding-top:28px;padding-bottom:64px}
+main{padding-top:28px;padding-bottom:36px}
 .hint{margin:0 0 12px;color:var(--mid);font-size:15px}
 .r{display:flex;align-items:center;border-bottom:1.5px dashed var(--line)}
 .r .c{flex:1;text-align:left;padding:10px 0;display:block}
@@ -81,6 +81,18 @@ main{padding-top:28px;padding-bottom:64px}
 #ig p{grid-column:1/-1;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.4 system-ui,sans-serif;min-height:63px}
 .big{width:100%;min-height:52px;border-radius:26px;background:var(--sun);color:#faf7ef;font-size:18px;margin-bottom:12px}
 .how{padding-left:1.3em;margin:4px 0 0}
+#m input{display:block;width:100%;height:46px;border:1.5px solid var(--line);border-radius:23px;padding:0 18px;background:var(--paper);color:var(--ink);font:16px "LXGW WenKai TC","PingFang TC",system-ui,sans-serif;-webkit-appearance:none}
+#m input::placeholder{color:var(--mid);opacity:1}
+.sr{margin-bottom:10px}.ph{margin-top:4px!important;font-size:16px!important}#res .g+.cw{margin-top:16px}
+.rnd{border:1.5px solid var(--red);border-radius:18px;padding:14px 16px;margin:0 0 16px;background:var(--paper);text-align:center}.rnd h2{margin:0;font-size:16px;color:var(--red)}#rv{margin:8px 0 12px;font-size:22px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;max-height:5.6em;overflow:hidden;min-height:1.4em}
+.ra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.rnd .ra{margin:0}.ra button{flex:1 1 auto;padding:0 14px;border-radius:22px;background:var(--soft)}.ra .big2{background:var(--sun);color:#faf7ef}
+.pf{flex:none;width:40px;font-size:20px;color:var(--mid)}.pf[aria-pressed=true]{color:var(--red)}.pf+.a{margin-left:2px}
+#ib{border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:8px;min-height:170px;display:grid;place-items:center;background:var(--paper)}.pic .bar{position:relative}.pic #ib{position:sticky;top:8px;z-index:4;box-shadow:0 0 0 10px var(--bg)}#m #bk{margin-bottom:8px}#ib.ck{background:repeating-conic-gradient(#ded6c5 0 25%,#f3eee2 0 50%) 0 0/20px 20px}#ib img{display:block;max-width:100%;max-height:200px}#ib img:not([src]){visibility:hidden}
+.if{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.if button{height:52px;font-size:19px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.if [aria-pressed=true]{border:2px solid var(--red);color:var(--red)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;height:44px;border-radius:50%;border:1px solid #b9aa90}.sw [aria-pressed=true]{outline:2.5px solid var(--red);outline-offset:2px}.sw .no{background-image:linear-gradient(45deg,#0000 47%,var(--red) 47% 53%,#0000 53%)}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.tp article,.tl{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column}.tl{margin-bottom:12px}.tl .ra{margin:0}
+#m pre{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 system-ui,"PingFang TC",sans-serif;flex:1}.tp button{border-radius:22px;background:var(--soft)}
+.ft{border-top:1px solid var(--line);padding-block:20px 90px;text-align:center;font-size:15px;color:var(--mid)}.ft p{margin:0}.ft a{display:inline-block;padding:10px 12px;color:var(--red);text-underline-offset:4px}
 h2{font-size:20px;font-weight:400;margin:20px 0 6px}
 .g+.g{margin-top:12px}
 .g{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
@@ -93,6 +105,7 @@ h2{font-size:20px;font-weight:400;margin:20px 0 6px}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <main class="w" id="m"></main>
+<div class="ft w"><p>MR DESIGN｜台北的香氛與玻璃手作工作室</p><a href="https://mrdesigntw.com/experiences" target="_blank" rel="noopener">看體驗課程</a><a href="https://lin.ee/20XPgPX" target="_blank" rel="noopener">LINE 預約</a></div>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -699,12 +712,12 @@ const rare=c=>{const n=c.codePointAt();return n>=0x10000||n>=0xA000&&n<0xAC00||n
 for(const k in SY){if(k=='分隔線'||k=='現成組合')continue;const t=sp(TOP[k]||'').map(txt),q=s=>{const i=t.indexOf(s);return i<0?99+([...s].some(rare)?1:0):i};SY[k]=SY[k].map((s,i)=>[s,i]).sort((a,b)=>q(a[0])-q(b[0])||a[1]-b[1]).map(x=>x[0])}
 // short glyphs in a tight grid, combinations in wider cells
 const lay=a=>[['',s=>segs(s).length<=2],['k',s=>segs(s).length>2&&segs(s).length<=11],['l',s=>segs(s).length>11]].map(([c,f])=>[a.filter(f),c]).filter(x=>x[0].length).map(x=>grid(...x)).join('');
-const TABS=['字型','裝飾','符號','顏文字','分行','我的'];
+const TABS=['字型','裝飾','符號','顏文字','IG','我的','圖片'],TO=[0,1,2,3,6,4,5];
 // Blank lines and leading spaces get an invisible glyph so a paste keeps them; spaces before a break are dropped
 const BL='\u2800';
 const brk=s=>S.br==2||!s.includes('\n')?s:s.split('\n').map(l=>{l=l.replace(/[ \t\u3000]+$/,'').replace(/^[ \u3000]+/,x=>BL.repeat(x.length));return !l?BL:S.br==1&&!l.endsWith(BL)?l+BL:l}).join('\n');
 const BR=[['一般','空白行會保留，行尾多餘的空格會清掉。'],['加強','每一行結尾都多放一個隱形字元。「一般」貼上後還是黏在一起時再用，每行會多算 1 個字。'],['不處理','照原本打的內容複製。']];
-const S={text:'MR DESIGN',tab:0,cat:'愛心',kat:'開心',ins:false,dg:'愛心',stack:false,raw:null,fr:null,fg:'全部',br:0,recent:[],saved:[],...(()=>{try{return JSON.parse(localStorage.cuteText)||{}}catch{return{}}})()};
+const S={text:'MR DESIGN',tab:0,cat:'愛心',kat:'開心',ins:false,dg:'愛心',stack:false,raw:null,fr:null,fg:'全部',br:0,md:0,ig:0,pinS:[],pinF:[],tails:[],im:{f:0,c:'#4a2326',b:'',e:0,a:0},recent:[],saved:[],...(()=>{try{return JSON.parse(localStorage.cuteText)||{}}catch{return{}}})()};
 const hist=[];let last='',sel=null,items=[],tm,typing=0;
 const keep=()=>{try{localStorage.cuteText=JSON.stringify(S)}catch{}};
 const say=s=>{const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1500)};
@@ -722,12 +735,12 @@ const src=()=>sel?t.value.slice(...sel):t.value;
 // text before its current decoration, so another one replaces it
 const base=s=>!S.stack&&S.raw&&S.raw.out===s?S.raw.raw:s;
 const bar=()=>{$('n').textContent=segs(t.value).length+' 字';$('undo').disabled=!hist.length;$('clear').disabled=$('save').disabled=$('copy').disabled=!t.value};
-const row=(name,v,btn)=>{items.push(v);const i=items.length-1;return `<div class="r"><button class="c" data-c="${i}" aria-label="複製 ${esc(name||v)}">${name?`<small>${esc(name)}</small>`:''}<span class="v">${esc(v)}</span></button><button class="a" data-${btn[0]}="${i}">${btn[1]}</button></div>`};
+const row=(name,v,btn,pin)=>{items.push(v);const i=items.length-1;return `<div class="r"><button class="c" data-c="${i}" aria-label="複製 ${esc(name||v)}">${name?`<small>${esc(name)}</small>`:''}<span class="v">${esc(v)}</span></button>${pin?`<button class="pf" data-pf="${esc(name)}" aria-label="釘選 ${esc(name)}" aria-pressed="${S.pinF.includes(name)}">${S.pinF.includes(name)?'★':'☆'}</button>`:''}<button class="a" data-${btn[0]}="${i}">${btn[1]}</button></div>`};
 const grid=(a,c='')=>`<div class="g ${c}">${a.map(s=>{items.push(s);return `<button data-s="${items.length-1}">${esc(s)}</button>`}).join('')}</div>`;
-const mode=()=>`<div class="mode"><button data-m="0" aria-pressed="${!S.ins}">點一下複製</button><button data-m="1" aria-pressed="${S.ins}">點一下插入文字</button></div>`;
+const mode=()=>`<div class="mode">${['點一下複製','點一下插入','點一下釘選'].map((n,i)=>`<button data-m="${i}" aria-pressed="${S.md==i}">${n}</button>`).join('')}</div>`;
 let sorting=false;
 // saved order first; categories added later follow in their default order
-const keys=(o,k)=>{const a=((S.order||{})[k]||[]).filter(c=>c in o);return [...a,...Object.keys(o).filter(c=>!a.includes(c))]};
+const keys=(o,k)=>{const a=((S.order||{})[k]||[]).filter(c=>Object.hasOwn(o,c));return [...a,...Object.keys(o).filter(c=>!a.includes(c))]};
 const cats=(o,cur,k)=>`<div class="cw"><div class="cats">${keys(o,k).map(c=>`<button data-${k}="${c}" aria-pressed="${c==cur}">${c}</button>`).join('')}</div><button class="sb" data-sort="1">排序</button></div>`;
 const SETS={0:[FG,'fg'],1:[DG,'dg'],2:[SY,'cat'],3:[KA,'kat']};
 const sortView=()=>{const [o,k]=SETS[S.tab];return `<p class="hint">按住分類拖到想要的位置。</p><div class="sort" id="sort">${keys(o,k).map(c=>`<button data-n="${c}">${c}</button>`).join('')}</div><div class="sa"><button data-reset="1">恢復預設</button><button data-done="1">完成</button></div>`};
@@ -742,7 +755,7 @@ for(const x of ['pointerup','pointercancel'])m.addEventListener(x,e=>{if(!dr||e.
 m.addEventListener('keydown',e=>{const b=e.target.closest('#sort button'),d={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(!b||!d)return;e.preventDefault();const to=d<0?b.previousElementSibling:b.nextElementSibling;if(to){place(b,to);saveOrder()}});
 function draw(){
   items=[];
-  $('tabs').innerHTML=TABS.map((x,i)=>`<button role="tab" data-t="${i}" aria-selected="${i==S.tab}">${x}</button>`).join('');
+  $('tabs').innerHTML=TO.map(i=>[TABS[i],i]).map(([x,i])=>`<button role="tab" data-t="${i}" aria-selected="${i==S.tab}">${x}</button>`).join('');
   let h='';
   if(sorting&&SETS[S.tab])h=sortView();
   else if(S.tab<2){
@@ -750,29 +763,254 @@ function draw(){
     if(S.tab==0){
       const has=/[A-Za-z0-9]/.test(P(s));
       h=`<p class="hint">${has?part||'點字型就複製。選取部分文字，可以只換那一段。':'中文沒有對應的特殊字型，只有英文和數字會變。中文可以用「裝飾」。'}</p>`;
-      if(has)h=cats(FG,S.fg,'fg')+h+FG[S.fg].map(f=>[f[0],conv(s,f)]).filter(x=>x[1]!==P(s)).map(x=>row(...x,['a','套用'])).join('');
+      if(has)h=cats(FG,S.fg,'fg')+h+[...FA.filter(f=>S.pinF.includes(f[0])),...FG[S.fg].filter(f=>!S.pinF.includes(f[0]))].map(f=>[f[0],conv(s,f)]).filter(x=>x[1]!==P(s)).map(x=>row(...x,['a','套用'],1)).join('');
+      h=rndCard()+h;
     }else{const z=base(s);h=cats(DG,S.dg,'dg')+`<div class="mode"><button data-k="0" aria-pressed="${!S.stack}">換掉上一個裝飾</button><button data-k="1" aria-pressed="${S.stack}">繼續疊加</button></div>`+(part?`<p class="hint">${part}</p>`:'')+DG[S.dg].map(d=>row(d[0],d[1](z),['a','套用'])).join('')}
-  }else if(S.tab==4){
+  }else if(S.tab==6)h=imgView();
+  else if(S.tab==4&&S.ig)h=igNav()+(S.ig==1?tplView():tailView());
+  else if(S.tab==4){
     const o=brk(t.value),n=o.length;
-    h=`<div id="ig"><i></i><b>IG 個人簡介預覽</b><p>${esc(o)||'在上面打字，按 Enter 換行'}</p></div><button class="big" data-x="1">複製分行文字</button><p class="hint">${n} / 150 字元${n>150?`，超過簡介上限 ${n-150} 個`:''}。特殊字型一個字母可能算 2 個。</p><div class="mode">${BR.map((b,i)=>`<button data-b="${i}" aria-pressed="${S.br==i}">${b[0]}</button>`).join('')}</div><p class="hint">${BR[S.br][1]}</p><h2>貼到 IG</h2><ol class="how"><li>在這裡排好全部內容，再按複製。</li><li>到 IG 編輯個人檔案，把原本的簡介全部刪掉。</li><li>貼上後直接儲存，不要在 IG 裡再按 Enter。</li></ol>`;
-  }else if(S.tab==2)h=mode()+cats(SY,S.cat,'cat')+(S.cat=='分隔線'?grid(SY[S.cat],'l'):lay(SY[S.cat]));
-  else if(S.tab==3)h=mode()+cats(KA,S.kat,'kat')+[[KA[S.kat].filter(s=>segs(s).length<=15),'k f'],[KA[S.kat].filter(s=>segs(s).length>15),'l']].filter(x=>x[0].length).map(x=>grid(...x)).join('');
+    h=igNav()+`<div id="ig"><i></i><b>IG 個人簡介預覽</b><p>${esc(o)||'在上面打字，按 Enter 換行'}</p></div><button class="big" data-x="1">複製分行文字</button><p class="hint">${n} / 150 字元${n>150?`，超過簡介上限 ${n-150} 個`:''}。特殊字型一個字母可能算 2 個。</p><div class="mode">${BR.map((b,i)=>`<button data-b="${i}" aria-pressed="${S.br==i}">${b[0]}</button>`).join('')}</div><p class="hint">${BR[S.br][1]}</p><h2>貼到 IG</h2><ol class="how"><li>在這裡排好全部內容，再按複製。</li><li>到 IG 編輯個人檔案，把原本的簡介全部刪掉。</li><li>貼上後直接儲存，不要在 IG 裡再按 Enter。</li></ol>`;
+  }else if(S.tab==2||S.tab==3)h=symView(symBody());
+
   else{
     h='<h2>收藏的文字</h2>'+(S.saved.length?S.saved.map((s,i)=>row('收藏 '+(i+1),s,['e','編輯']).replace(/<\/div>$/,`<button class="a" style="margin-left:6px" data-d="${items.length-1}">刪除</button></div>`)).join(''):'<p class="hint">組好一段文字後按上方的「收藏」，就會存在這支手機的瀏覽器裡。</p>');
     h+='<h2>最近用過的符號</h2>'+(S.recent.length?mode()+lay(S.recent):'<p class="hint">用過的符號和顏文字會出現在這裡。</p>');
   }
-  m.innerHTML=h;
+  document.body.classList.toggle('pic',S.tab==6);
+  if(S.tab==5)h+=bakView();
+  m.innerHTML=h;if(S.tab==6&&!sorting)paintSoon();
 }
-const redo=()=>{if(S.tab<2||S.tab==4)draw()};
+const redo=()=>{if(S.tab==6)paintSoon();else if(S.tab<2||S.tab==4&&!S.ig)draw()};
+/* ---------- search ---------- */
+// keywords | matching categories (s: symbols, k: kaomoji) | extra glyphs
+const KW=`貓 猫 咪 cat|k貓咪|ᓚᘏᗢ 𓃠 ฅ
+狗 犬 dog|k狗狗兔子|𓃥 𓃦 ૮₍˶ᵔᵕᵔ˶₎ა
+兔 bunny rabbit|k狗狗兔子|𓃹 ᕱ⑅ᕱ ₍ᐢ..ᐢ₎
+熊 bear|k小熊|ʕ•ᴥ•ʔ
+魚 海 fish sea||𓆝 𓆟 𓆞 𓆡 𓆛 𓆜 𓇼 ⋆𓆝 𓆝⋆ <º)))>< ≋ ༄
+烏龜 海龜 龜 turtle||𓆉 ⋆𓆉⋆
+青蛙 蛙 frog||𓆏
+鳥 小鳥 bird||𓅓 𓅪 𓅰 𓅭 𓅿 𓅮 𓅯 (・Θ・) ( ˙⊝˙ )
+蝴蝶 butterfly||ʚїɞ εїз εïз Ƹ̵̡Ӝ̵̨̄Ʒ 𓆩♡𓆪
+蜜蜂 蟲 bee bug||𓆤 𓆣 𓆦
+豬 pig||𓃟 (´(oo)\`)
+大象 象 elephant||𓃰 𓃱
+動物 animal|s動物 k動物|
+愛心 心 愛 love heart|s愛心 k愛心|
+星 星星 閃 閃亮 star|s星星|
+月 月亮 晚安 night moon||☾ ☽ ⏾ ☾⋆⁺₊ ⋆⁺₊⋆☾ (-ω-) zzZ
+太陽 陽光 sun||☀ ☼ 𖤓 ⋆☀︎｡
+雲 cloud||☁ ☁︎⋆｡° ｡☁︎｡
+雨 傘 rain||☂ ⛆ ☂︎｡˚
+雪 雪花 冬 snow|s聖誕冬天|❄ ❅ ❆ ☃
+天氣 weather|s日月天氣|
+花 花朵 flower|s花草|
+草 葉 葉子 樹 植物 leaf plant||☘ 𓂃 𖤣 𖥧 𓇢 𓆸 𓋼 𓍊 𓇕 𓇗 𓍢ִ໋ ᨒ↟ 𖠰 ⸙
+蝴蝶結 緞帶 bow ribbon|s蝴蝶結|
+皇冠 公主 crown||♔ ♕ ♚ ♛ ⋆♔⋆ 𓆩♕𓆪
+翅膀 天使 wing angel||꒰ა ໒꒱ ꒰ა☆໒꒱ 𓆩 𓆪 ʚ ɞ 𓆩♡𓆪
+箭頭 往下 往右 arrow|s箭頭|
+打勾 勾 check||✓ ✔ ☑
+叉 錯 x||✗ ✘ ✖ ╳
+電話 手機 phone||☎ ☏ ℡
+信 信箱 郵件 mail||✉
+筆 寫 pen||✎ ✐ ✏ ✒
+剪刀 scissors||✂ ✄┈┈┈┈┈┈┈┈┈┈┈
+地點 地址 家 location home||⌂ ⌖ ➤ ◉
+時間 時鐘 time||⌚ ⌛ ◷ ◔
+音樂 音符 歌 music|s音樂|
+咖啡 茶 coffee tea||☕ ♨ c[_]♡ ₊˚ ☕︎ ₊˚
+甜點 蛋糕 吃 食物 cake food|s甜點飲料|
+數字 number|s數字|
+括號 引號 bracket|s括號|
+線 分隔線 分隔 line|s分隔線 s點與線|
+點 dot|s點與線|
+圖形 方 三角 菱形 圓 shape|s圖形|
+聖誕 耶誕 christmas xmas|s聖誕冬天|
+萬聖 鬼 骷髏 halloween|s萬聖秋天|
+笑 開心 快樂 happy|k開心|
+哭 難過 傷心 sad cry|k難過|
+生氣 怒 angry|k生氣|
+驚 驚訝 嚇 surprise|k驚訝|
+親 抱 抱抱 kiss hug||( ˘ ³˘)♥ (づ￣ ³￣)づ (っ˘з(˘⌣˘ ) ʕっ•ᴥ•ʔっ
+睡 睡覺 累 sleep||(-ω-) zzZ (∪｡∪)｡｡｡zzZ (´-ω-\`)
+謝謝 道歉 拜託 sorry thanks||m(_ _)m (｡•́︿•̀｡)
+無奈 聳肩 shrug||¯\\_(ツ)_/¯
+加油 努力 fighting||(ง •̀_•́)ง (๑•̀ㅂ•́)و✧ ᕕ( ᐛ )ᕗ
+爪 手 肉球 paw|k小爪小臉|ฅ
+無限 infinity||∞
+版權 商標 copyright||© ® ™`.split('\n').map(l=>{const [w,c,g]=l.split('|');return [w.split(' '),c?c.split(' '):[],g?g.split(/ (?=[^\s])/):[]]});
+// glyph lists hold items with spaces, so rejoin the ones that are really one kaomoji
+const known=new Set([...Object.values(SY),...Object.values(KA)].flat());
+for(const r of KW){const a=r[2],o=[];for(let i=0;i<a.length;i++){let n=0;for(let j=Math.min(a.length,i+6);j>i+1;j--)if(known.has(a.slice(i,j).join(' '))){n=j;break}if(n){o.push(a.slice(i,n).join(' '));i=n-1}else o.push(txt(a[i]))}r[2]=o}
+const find=q=>{q=q.trim().toLowerCase();if(!q)return [];const hit=[];
+  const inn=w=>/^[a-z]/.test(w)?w.startsWith(q)&&(q.length>1||w==q):w.includes(q)||q.includes(w);
+  const ex=KW.some(r=>r[0].includes(q));
+  for(const [w,c,g] of KW)if(ex?w.includes(q):w.some(inn)){hit.push(...g);for(const x of c)hit.push(...((x[0]=='s'?SY:KA)[x.slice(1)]||[]))}
+  for(const o of [SY,KA])for(const k in o)if(k.includes(q))hit.push(...o[k]);
+  for(const s of known)if(s.toLowerCase().includes(q))hit.push(s);
+  return [...new Set(hit)]};
+let q='';
+const byLen=a=>{const n=s=>segs(s).length;return [[a.filter(s=>n(s)<=2),''],[a.filter(s=>n(s)>2&&n(s)<=11),'k'],[a.filter(s=>n(s)>11),'l']].filter(x=>x[0].length).map(x=>grid(...x)).join('')};
+const pins=()=>S.pinS.length?`<h2 class="ph">釘選</h2>${byLen(S.pinS)}`:'';
+const searchBox=()=>`<div class="sr"><input id="q" type="search" value="${esc(q)}" placeholder="找符號：貓、花、箭頭" aria-label="找符號" autocomplete="off" enterkeyhint="search"></div>`;
+const results=()=>{const a=find(q);return a.length?`<p class="hint">找到 ${a.length} 個</p>`+byLen(a.slice(0,240)):`<p class="hint">找不到「${esc(q)}」，換個詞試試，例如「愛心」「月亮」「哭」。</p>`};
+const symView=body=>searchBox()+mode()+`<div id="res">${q.trim()?results():pins()+body}</div>`;
+
+/* ---------- random pairing ---------- */
+const RF='粗手寫 細手寫 小型大寫 粗黑體 襯線粗體 空心 打字機 襯線斜體 襯線粗斜體 手寫＋小型大寫 細手寫＋細黑體 空心＋打字機 哥德＋小型大寫 襯線粗體＋上標 圓角手繪 黑圓圈 彎勾'.split(' '),RD=['愛心','星星','蝴蝶結','花草','月亮天空','翅膀皇冠','括號','線條箭頭','動物'];
+let rn=null;const any=a=>a[Math.floor(Math.random()*a.length)];
+const roll=()=>{const k=any(RD);rn={f:any(RF),k,i:Math.floor(Math.random()*DG[k].length)}};roll();
+const rndOut=()=>{const o=src()||'MR DESIGN',z=base(o),p=z!==o?S.raw.p??plain(z):P(o),f=FA.find(f=>f[0]==rn.f),D=DG[rn.k][rn.i][1],c=f[3]?f[3](p):[...p].map(x=>f[1][x]||x).join('');return {out:D(c),raw:c,p,plain:D(p)}};
+const rndCard=()=>`<section class="rnd"><h2>隨機搭配</h2><p id="rv">${esc(rndOut().out)}</p><div class="ra"><button data-z="roll" class="big2">換一個</button><button data-z="rcopy">複製</button><button data-z="ruse">套用</button></div></section>`;
+
+/* ---------- text to picture ---------- */
+const IF=[['手寫','Iansui',400],['楷書','LXGW WenKai TC',700],['圓體','Huninn',400],['明體','Noto Serif TC',600],['古典明體','Cactus Classical Serif',400],['黑體','Noto Sans TC',700],['細圓黑','Chocolate Classical Sans',400],['麥克筆','LXGW Marker Gothic',400],['復古','WDXL Lubrifont TC',400]];
+const IC=[['深褐','#4a2326'],['磚紅','#a8362b'],['黑','#1c1a19'],['白','#ffffff'],['米','#f3e7cf'],['粉','#e58fa3'],['黃','#e9b43c'],['綠','#4f7355'],['藍','#3f6797'],['紫','#7f6a9c']];
+const BG=[['透明',''],['白','#ffffff'],['米白','#faf7ef'],['磚紅','#a8362b'],['粉','#f6d7dc'],['黑','#1c1a19']];
+const sw=(a,cur,k)=>`<div class="sw">${a.map(([n,c])=>`<button data-${k}="${c||'none'}" aria-label="${n}" aria-pressed="${c==cur}" class="${c?'':'no'}" style="background-color:${c||'#fff'}"></button>`).join('')}</div>`;
+const seg=(a,cur,k)=>`<div class="mode">${a.map((n,i)=>`<button data-${k}="${i}" aria-pressed="${i==cur}">${n}</button>`).join('')}</div>`;
+const framed=self!==top;
+const imgView=()=>`<div id="ib" class="${S.im.b?'':'ck'}"><img id="io" alt="文字圖片預覽"></div><p class="hint" id="ih">正在載入字體…</p>
+<div class="ra">${framed?'':'<button data-z="isave" class="big2">儲存圖片</button>'}<button data-z="icopy"${framed?' class="big2"':''}>複製圖片</button></div>
+<h2>字體</h2><div class="if">${IF.map(([n,f,w],i)=>`<button data-if="${i}" aria-pressed="${S.im.f==i}" style="font-family:'${f}',sans-serif;font-weight:${w}">${n}</button>`).join('')}</div>
+<h2>文字顏色</h2>${sw(IC,S.im.c,'ic')}<h2>背景</h2>${sw(BG,S.im.b,'ibg')}
+<h2>效果</h2>${seg(['無','貼紙白邊','陰影'],S.im.e,'ie')}<h2>排列</h2>${seg(['置中','靠左','直排'],S.im.a,'ia')}`;
+let blob=null,busy=0,it;
+const fontCss=()=>{if($('fc'))return $('fc').ok;const l=document.createElement('link');l.id='fc';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+IF.map(([,f,w])=>'family='+f.replace(/ /g,'+')+(/Noto|WenKai/.test(f)?':wght@'+w:'')).join('&')+'&display=swap';l.ok=new Promise(r=>{l.onload=l.onerror=r;setTimeout(r,6000)});document.head.append(l);return l.ok};
+const VERT={'「':'﹁','」':'﹂','『':'﹃','』':'﹄','（':'︵','）':'︶','【':'︻','】':'︼','《':'︽','》':'︾','〈':'︿','〉':'﹀','—':'︱','～':'︴'};
+async function paint(){
+  const id=++busy,s=(t.value.trim()?t.value:'MR DESIGN').replace(/\u2800/g,' '),[,fam,w]=IF[S.im.f]||IF[0];
+  await fontCss();const ff=`"${fam}","PingFang TC","Noto Sans TC",system-ui,sans-serif`;
+  try{await Promise.race([document.fonts.load(`${w} 40px "${fam}"`,s),new Promise(r=>setTimeout(r,8000))])}catch{}
+  if(id!=busy||S.tab!=6)return;
+  const L=s.split('\n').map(l=>l.replace(/\s+$/,'')),cv=document.createElement('canvas'),x=cv.getContext('2d');
+  let fs=160;const vert=S.im.a==2,font=()=>x.font=`${w} ${fs}px ${ff}`;font();
+  const cols=vert?L.map(l=>segs(l).map(c=>VERT[c]||c)):0;
+  const mw=vert?0:Math.max(...L.map(l=>x.measureText(l).width),1),ch=vert?Math.max(...cols.map(c=>c.length),1):0;
+  const big=vert?Math.max(ch*fs*1.12,cols.length*fs*1.5):Math.max(mw,L.length*fs*1.4),MAX=1800;
+  const k=Math.min(1,MAX/big);fs*=k;font();
+  const pad=fs*.55,lh=fs*1.4;
+  cv.width=Math.ceil((vert?cols.length*fs*1.5:mw*k)+pad*2);cv.height=Math.ceil((vert?ch*fs*1.12:L.length*lh)+pad*2);
+  font();x.textBaseline='middle';x.lineJoin='round';
+  if(S.im.b){x.fillStyle=S.im.b;x.fillRect(0,0,cv.width,cv.height)}
+  const each=f=>{if(vert){x.textAlign='center';cols.forEach((c,i)=>c.forEach((g,j)=>f(g,cv.width-pad-(i+.5)*fs*1.5,pad+(j+.5)*fs*1.12)))}else{x.textAlign=S.im.a==1?'left':'center';L.forEach((l,i)=>f(l,S.im.a==1?pad:cv.width/2,pad+(i+.5)*lh))}};
+  if(S.im.e==1){x.strokeStyle=S.im.c=='#ffffff'?'#4a2326':'#ffffff';x.lineWidth=fs*.2;each((g,a,b)=>x.strokeText(g,a,b))}
+  if(S.im.e==2){x.fillStyle=S.im.c=='#ffffff'?'#00000066':S.im.c+'55';each((g,a,b)=>x.fillText(g,a+fs*.055,b+fs*.055))}
+  x.fillStyle=S.im.c;each((g,a,b)=>x.fillText(g,a,b));
+  const u=cv.toDataURL('image/png');blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(id!=busy||!$('io'))return;$('io').src=u;$('ih').textContent='手機上長按圖片也能儲存或複製。';
+}
+const paintSoon=()=>{clearTimeout(it);it=setTimeout(paint,150)};
+
+/* ---------- IG templates, post endings ---------- */
+const TP={
+'工作室小店':[`⋆˚✿˖° 𝓨ᴏᴜʀ 𝓢ᴛᴜᴅɪᴏ
+手作・香氛・生活選物
+
+📍 台北｜採預約制
+↳ 預約請私訊或點連結`,`୨୧ 𝐘𝐨𝐮𝐫 𝐁𝐫𝐚𝐧𝐝 ୨୧
+慢慢做，好好生活
+
+◦ 手作體驗課
+◦ 客製禮物
+⤷ 最新課表在連結裡`,`✦ 店名
+每週二公休 ⋆ 12:00–20:00
+
+「把喜歡的事，做成日常」
+↓ 線上預約`],
+'老師講師':[`ʏᴏᴜʀ ɴᴀᴍᴇ ⟡ 手作老師
+✓ 證照課程
+✓ 企業包班
+✓ 體驗課程
+
+↳ 課程報名`,`☾⋆⁺₊ 老師的名字
+陪你做出第一個作品
+
+｡˚ 新手也可以
+｡˚ 一人成班
+⤷ 上課資訊`],
+'作品帳號':[`˗ˏˋ 作品紀錄 ˎˊ˗
+𝘩𝘢𝘯𝘥𝘮𝘢𝘥𝘦 𝘸𝘪𝘵𝘩 𝘭𝘰𝘷𝘦
+
+﹁ 玻璃・陶・香氣 ﹂
+合作請私訊`,`𓂃 𝚊𝚛𝚝 𝚍𝚒𝚊𝚛𝚢
+把看見的，慢慢做出來
+
+┈┈ ❀ ┈┈
+委託製作｜開放中`],
+'個人':[`⋆⁺₊⋆ ☾ 你的名字
+𝟤𝟢𝟤𝟨 ｡ 台北
+咖啡、散步、貓
+
+「今天也要好好吃飯」`,`ʚ♡ɞ 𝒽𝑒𝓁𝓁𝑜
+喜歡花，也喜歡你
+
+₊˚⊹ 日常碎片`],
+'活動公告':[`★ 活動名稱 ★
+┈┈┈┈┈┈┈┈
+日期｜00/00（六）
+時間｜14:00–16:00
+地點｜○○工作室
+┈┈┈┈┈┈┈┈
+➤ 私訊報名`,`♡ 新課上線 ♡
+
+◦ 課程名稱
+◦ 約 2 小時，新手可
+◦ 名額 6 位
+
+╰┈➤ 留言「+1」傳報名連結`]
+};
+for(const k in TP)TP[k]=TP[k].map(x=>x.replace('📍','⌂'));
+const igNav=()=>seg(['分行','簡介範本','貼文尾巴'],S.ig,'ig');
+const tplView=()=>`<p class="hint">套用後會放到上面的輸入框，再改成自己的文字。</p>`+Object.keys(TP).map(k=>`<h2>${k}</h2><div class="tp">${TP[k].map(x=>{items.push(x);return `<article><pre>${esc(x)}</pre><button data-tp="${items.length-1}">套用</button></article>`}).join('')}</div>`).join('');
+const tailView=()=>`<p class="hint">把常用的 hashtag、預約資訊存起來，發文時一鍵複製，或接在文字後面。</p><button class="big" data-z="tail">把上面的文字存成貼文尾巴</button>`+(S.tails.length?S.tails.map(x=>{items.push(x);const i=items.length-1;return `<div class="tl"><pre>${esc(x)}</pre><div class="ra"><button data-c="${i}" class="big2">複製</button><button data-ta="${i}">接到後面</button><button data-e="${i}">編輯</button><button data-td="${i}">刪除</button></div></div>`}).join(''):`<p class="hint">還沒有存。例如先在上面打：<br>#手作 #香氛 #台北手作<br>預約請私訊</p>`);
+
+/* ---------- backup ---------- */
+const PK=['saved','tails','pinS','pinF','recent'];
+const b64=s=>{const u=new TextEncoder().encode(s);let o='';for(const c of u)o+=String.fromCharCode(c);return btoa(o)},un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+const backup=()=>{const o={order:S.order||{}};for(const k of PK)o[k]=S[k];return 'MRFONT1.'+b64(JSON.stringify(o))};
+const restore=c=>{c=c.replace(/\s/g,'');if(!c.startsWith('MRFONT1.'))throw 0;const o=JSON.parse(un64(c.slice(8)));
+  const strs=a=>Array.isArray(a)?a.filter(x=>typeof x=='string'&&x&&x.length<=5000).slice(0,200):[];
+  for(const k of PK)S[k]=[...new Set([...S[k],...strs(o[k])])].slice(0,k=='recent'?48:200);
+  const r={};for(const k of ['fg','dg','cat','kat'])if(o.order&&Array.isArray(o.order[k]))r[k]=strs(o.order[k]);S.order={...S.order,...r}};
+const bakView=()=>`<h2>備份與換手機</h2><p class="hint">收藏、釘選、貼文尾巴和排序只存在這個瀏覽器。換手機前先複製備份碼，傳給自己，到新手機貼上還原。</p><div class="ra"><button data-z="bcopy" class="big2">複製備份碼</button></div><label class="hint" for="bk">貼上備份碼</label><input id="bk" autocomplete="off" placeholder="MRFONT1.…"><div class="ra"><button data-z="brest">還原</button></div>`;
+
+/* ---------- clicks for the parts above; true when handled ---------- */
+const share=async()=>{const f=new File([blob],'mrdesign-text.png',{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say('已儲存圖片')};
+const extra=d=>{
+  const im=(k,v)=>{S.im={...S.im,[k]:v};keep();draw()};
+  if(d.if)im('f',+d.if);else if(d.ic)im('c',d.ic);else if(d.ibg)im('b',d.ibg=='none'?'':d.ibg);else if(d.ie)im('e',+d.ie);else if(d.ia)im('a',+d.ia);
+  else if(d.ig){S.ig=+d.ig;keep();draw()}
+  else if(d.tp){const v=items[d.tp];set(v,v.length,v.length);S.ig=0;keep();draw();scrollTo(0,0);say('已套用，改成你的文字吧')}
+  else if(d.ta){const v=t.value.replace(/\s+$/,'')+(t.value.trim()?'\n\n':'')+items[d.ta];set(v,v.length,v.length);say('已接到文字後面')}
+  else if(d.td){const v=items[d.td];S.tails=S.tails.filter(x=>x!==v);keep();draw()}
+  else if(d.pf){S.pinF=S.pinF.includes(d.pf)?S.pinF.filter(x=>x!=d.pf):[...S.pinF,d.pf];keep();draw();say(S.pinF.includes(d.pf)?'已釘選「'+d.pf+'」':'已取消釘選')}
+  else if(d.z=='roll'){const a=rn.f+rn.k+rn.i;do roll();while(a==rn.f+rn.k+rn.i);$('rv').textContent=rndOut().out}
+  else if(d.z=='rcopy')copy(rndOut().out);
+  else if(d.z=='ruse'){const r=rndOut(),v=r.out;S.raw={out:v,raw:r.raw,p:r.p};S.fr={out:v,raw:r.plain};if(sel){const [a,z]=sel;set(t.value.slice(0,a)+v+t.value.slice(z),a,a+v.length)}else set(v,v.length,v.length);redo();say('已套用')}
+  else if(d.z=='isave'){if(blob)share()}
+  else if(d.z=='icopy'){if(blob)try{navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>say('已複製圖片，可以貼到限動'),()=>say('這裡不能直接複製，請長按圖片'))}catch{say('這裡不能直接複製，請長按圖片')}}
+  else if(d.z=='tail'){if(!t.value.trim())say('先在上面打字');else{S.tails=[t.value,...S.tails.filter(x=>x!==t.value)].slice(0,50);keep();draw();say('已存成貼文尾巴')}}
+  else if(d.z=='bcopy')copy(backup()).then(o=>o&&say('已複製備份碼'));
+  else if(d.z=='brest'){try{restore($('bk').value);keep();draw();say('已還原')}catch{say('備份碼不對，請整段重新複製')}}
+  else return false;
+  return true};
+m.addEventListener('input',e=>{if(e.target.id!='q')return;q=e.target.value;const k=S.tab==2?SY[S.cat]:KA[S.kat];if(q.trim())$('res').innerHTML=results();else{$('res').innerHTML=pins()+symBody()}});
+const symBody=()=>S.tab==2?cats(SY,S.cat,'cat')+(S.cat=='分隔線'?grid(SY[S.cat],'l'):lay(SY[S.cat])):cats(KA,S.kat,'kat')+[[KA[S.kat].filter(s=>segs(s).length<=15),'k f'],[KA[S.kat].filter(s=>segs(s).length>15),'l']].filter(x=>x[0].length).map(x=>grid(...x)).join('');
+
 t.addEventListener('input',()=>{if(Date.now()-typing>900)push();typing=Date.now();S.text=last=t.value;readSel();bar();keep();redo()});
 document.addEventListener('selectionchange',()=>{if(document.activeElement!==t)return;const a=String(sel);readSel();if(a!==String(sel))redo()});
-$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=+b.dataset.t;sorting=false;keep();draw();const y=document.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=+b.dataset.t;sorting=false;q='';keep();draw();const y=document.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y)};
 $('undo').onclick=()=>{if(!hist.length)return;S.text=last=t.value=hist.pop();typing=0;sel=null;t.setSelectionRange(last.length,last.length);bar();keep();redo()};
 $('clear').onclick=()=>{set('',0,0);redo();t.focus()};
 $('copy').onclick=()=>copy(t.value);
 $('save').onclick=()=>{S.saved=[t.value,...S.saved.filter(x=>x!==t.value)].slice(0,50);keep();say('已收藏，在「我的」裡');if(S.tab==5)draw()};
 m.onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(extra(d))return;
   if(d.sort){sorting=true;draw()}
   else if(d.done){sorting=false;draw()}
   else if(d.reset){S.order={...S.order,[SETS[S.tab][1]]:[]};keep();draw()}
@@ -787,15 +1025,16 @@ m.onclick=e=>{
   else if(d.x)copy(t.value);
   else if(d.b){S.br=+d.b;keep();draw()}
   else if(d.e){const v=items[d.e];set(v,v.length,v.length);say('已放回上面編輯')}
-  else if(d.m){S.ins=d.m=='1';keep();draw()}
+  else if(d.m){S.md=+d.m;keep();draw()}
   else if(d.k){S.stack=d.k=='1';keep();draw()}
   else if(d.cat||d.kat||d.dg||d.fg){const x=m.querySelector('.cats').scrollLeft;if(d.cat)S.cat=d.cat;else if(d.kat)S.kat=d.kat;else if(d.fg)S.fg=d.fg;else S.dg=d.dg;keep();draw();m.querySelector('.cats').scrollLeft=x}
   else if(d.s){
-    const v=items[d.s];S.recent=[v,...S.recent.filter(x=>x!==v)].slice(0,48);
-    if(S.ins){const a=t.selectionStart,z=t.selectionEnd,p=a+v.length;set(t.value.slice(0,a)+v+t.value.slice(z),p,p);say('已插入 '+v)}else copy(v);
+    const v=items[d.s];if(S.md==2){const y=S.pinS.includes(v);S.pinS=y?S.pinS.filter(x=>x!==v):[v,...S.pinS].slice(0,60);keep();const p=scrollY,h=document.body.offsetHeight;draw();scrollTo(0,p+document.body.offsetHeight-h);say(y?'已取消釘選 '+v:'已釘選 '+v);return}
+    S.recent=[v,...S.recent.filter(x=>x!==v)].slice(0,48);
+    if(S.md==1){const a=t.selectionStart,z=t.selectionEnd,p=a+v.length;set(t.value.slice(0,a)+v+t.value.slice(z),p,p);say('已插入 '+v)}else copy(v);
     keep()}
 };
-const start=d=>{if(d&&typeof d.text=='string')Object.assign(S,d);if(!SY[S.cat])S.cat='愛心';if(!KA[S.kat])S.kat='開心';if(!DG[S.dg])S.dg='愛心';if(!FG[S.fg])S.fg='全部';
+const start=d=>{if(d&&typeof d.text=='string')Object.assign(S,d);for(const k of [...PK])if(!Array.isArray(S[k]))S[k]=[];if(S.ins){S.md=1;S.ins=false}if(S.md==2)S.md=0;if(!SY[S.cat])S.cat='愛心';if(!KA[S.kat])S.kat='開心';if(!DG[S.dg])S.dg='愛心';if(!FG[S.fg])S.fg='全部';
   // earlier version boxed every character; undo that in remembered text
   const box=/\s*[［「]([^［］「」]{1,3})[］」]/gu;if((S.text.match(box)||[]).length>2&&!S.text.replace(box,'').trim())S.text=S.text.replace(box,'$1');t.value=last=S.text;t.setSelectionRange(last.length,last.length);bar();draw()};
 start();
