@@ -876,12 +876,12 @@ const sw=(a,cur,k)=>`<div class="sw">${a.map(([n,c])=>`<button data-${k}="${c||'
 const seg=(a,cur,k)=>`<div class="mode">${a.map((n,i)=>`<button data-${k}="${i}" aria-pressed="${i==cur}">${n}</button>`).join('')}</div>`;
 const framed=self!==top;
 const opa=()=>S.im.o??100;
-const imgView=()=>`<div id="ib" class="${S.im.b&&opa()==100?'':'ck'}"><img id="io" alt="文字圖片預覽"></div><p class="hint" id="ih">正在載入字體…</p>
+const imgView=()=>`<div id="ib" class="${S.im.b&&opa()==100?'':'ck'}"><img id="io" alt="文字圖片預覽"${lastU?` src="${lastU}"`:''}></div><p class="hint" id="ih">正在載入字體…</p>
 <div class="ra">${framed?'':'<button data-z="isave" class="big2">儲存圖片</button>'}<button data-z="icopy"${framed?' class="big2"':''}>複製圖片</button></div>
 <h2>字體</h2><div class="if">${IF.map(([n,f,w],i)=>`<button data-if="${i}" aria-pressed="${S.im.f==i}" style="font-family:'${f}',sans-serif;font-weight:${w}">${n}</button>`).join('')}</div>
-<h2>文字顏色</h2>${sw(IC,S.im.c,'ic')}<h2>背景</h2>${sw(BG,S.im.b,'ibg')}${S.im.b?`<label class="op">不透明度<input id="op" type="range" min="10" max="100" step="5" value="${opa()}"><output id="ov">${opa()}%</output></label>`:''}
+<h2>文字顏色</h2>${sw(IC,S.im.c,'ic')}<h2>背景</h2>${sw(BG,S.im.b,'ibg')}${S.im.b?`<label class="op">不透明度<input id="op" type="range" min="10" max="100" step="5" value="${opa()}"><output id="ov">${opa()}%</output></label><h2>背景形狀</h2>${seg(['方形','圓角','膠囊','逐行'],S.im.s||0,'is')}`:''}
 <h2>效果</h2>${seg(['無','貼紙白邊','陰影'],S.im.e,'ie')}<h2>排列</h2>${seg(['置中','靠左','直排'],S.im.a,'ia')}`;
-let blob=null,busy=0,it;
+let lastU='',blob=null,busy=0,it;
 const fontCss=()=>{if($('fc'))return $('fc').ok;const l=document.createElement('link');l.id='fc';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+IF.map(([,f,w])=>'family='+f.replace(/ /g,'+')+(/Noto|WenKai/.test(f)?':wght@'+w:'')).join('&')+'&display=swap';l.ok=new Promise(r=>{l.onload=l.onerror=r;setTimeout(r,6000)});document.head.append(l);return l.ok};
 const VERT={'「':'﹁','」':'﹂','『':'﹃','』':'﹄','（':'︵','）':'︶','【':'︻','】':'︼','《':'︽','》':'︾','〈':'︿','〉':'﹀','—':'︱','～':'︴'};
 async function paint(){
@@ -895,16 +895,22 @@ async function paint(){
   const mw=vert?0:Math.max(...L.map(l=>x.measureText(l).width),1),ch=vert?Math.max(...cols.map(c=>c.length),1):0;
   const big=vert?Math.max(ch*fs*1.12,cols.length*fs*1.5):Math.max(mw,L.length*fs*1.4),MAX=1800;
   const k=Math.min(1,MAX/big);fs*=k;font();
-  const pad=fs*.55,lh=fs*1.4;
-  cv.width=Math.ceil((vert?cols.length*fs*1.5:mw*k)+pad*2);cv.height=Math.ceil((vert?ch*fs*1.12:L.length*lh)+pad*2);
+  const lh=fs*1.4,cap=S.im.b&&S.im.s==2,[px,py]=(cap?(vert?[.4,.9]:[.9,.4]):[.55,.55]).map(n=>n*fs);
+  cv.width=Math.ceil((vert?cols.length*fs*1.5:mw*k)+px*2);cv.height=Math.ceil((vert?ch*fs*1.12:L.length*lh)+py*2);
   font();x.textBaseline='middle';x.lineJoin='round';
-  if(S.im.b){x.globalAlpha=opa()/100;x.fillStyle=S.im.b;x.fillRect(0,0,cv.width,cv.height);x.globalAlpha=1}
-  const each=f=>{if(vert){x.textAlign='center';cols.forEach((c,i)=>c.forEach((g,j)=>f(g,cv.width-pad-(i+.5)*fs*1.5,pad+(j+.5)*fs*1.12)))}else{x.textAlign=S.im.a==1?'left':'center';L.forEach((l,i)=>f(l,S.im.a==1?pad:cv.width/2,pad+(i+.5)*lh))}};
+  if(S.im.b){x.globalAlpha=opa()/100;x.fillStyle=S.im.b;x.beginPath();
+    const W=cv.width,H=cv.height,box=(a,b,w,h,q)=>{q=Math.min(q,w/2,h/2);x.moveTo(a+q,b);x.arcTo(a+w,b,a+w,b+h,q);x.arcTo(a+w,b+h,a,b+h,q);x.arcTo(a,b+h,a,b,q);x.arcTo(a,b,a+w,b,q);x.closePath()};
+    if(S.im.s==3){const e=fs*.36,q=fs*.32; // one box per line; a single fill keeps overlaps even
+      if(vert)cols.forEach((c,i)=>c.length&&box(W-px-(i+1)*fs*1.5-1,py-e,fs*1.5+2,c.length*fs*1.12+e*2,q));
+      else L.forEach((l,i)=>{if(!l)return;const w=x.measureText(l).width;box(S.im.a==1?px-e:(W-w)/2-e,py+i*lh-1,w+e*2,lh+2,q)})}
+    else box(0,0,W,H,[0,fs*.5,fs*2.2][S.im.s||0]);
+    x.fill();x.globalAlpha=1}
+  const each=f=>{if(vert){x.textAlign='center';cols.forEach((c,i)=>c.forEach((g,j)=>f(g,cv.width-px-(i+.5)*fs*1.5,py+(j+.5)*fs*1.12)))}else{x.textAlign=S.im.a==1?'left':'center';L.forEach((l,i)=>f(l,S.im.a==1?px:cv.width/2,py+(i+.5)*lh))}};
   if(S.im.e==1){x.strokeStyle=S.im.c=='#ffffff'?'#4a2326':'#ffffff';x.lineWidth=fs*.2;each((g,a,b)=>x.strokeText(g,a,b))}
   if(S.im.e==2){x.fillStyle=S.im.c=='#ffffff'?'#00000066':S.im.c+'55';each((g,a,b)=>x.fillText(g,a+fs*.055,b+fs*.055))}
   x.fillStyle=S.im.c;each((g,a,b)=>x.fillText(g,a,b));
   const u=cv.toDataURL('image/png');blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  if(id!=busy||!$('io'))return;$('io').src=u;$('ih').textContent='手機上長按圖片也能儲存或複製。';
+  if(id!=busy||!$('io'))return;$('io').src=lastU=u;$('ih').textContent='手機上長按圖片也能儲存或複製。';
 }
 const paintSoon=()=>{clearTimeout(it);it=setTimeout(paint,150)};
 
@@ -987,7 +993,7 @@ const share=async()=>{const f=new File([blob],'mrdesign-text.png',{type:'image/p
   const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);say('已儲存圖片')};
 const extra=d=>{
   const im=(k,v)=>{S.im={...S.im,[k]:v};keep();draw()};
-  if(d.if)im('f',+d.if);else if(d.ic)im('c',d.ic);else if(d.ibg)im('b',d.ibg=='none'?'':d.ibg);else if(d.ie)im('e',+d.ie);else if(d.ia)im('a',+d.ia);
+  if(d.if)im('f',+d.if);else if(d.ic)im('c',d.ic);else if(d.ibg)im('b',d.ibg=='none'?'':d.ibg);else if(d.ie)im('e',+d.ie);else if(d.ia)im('a',+d.ia);else if(d.is)im('s',+d.is);
   else if(d.ig){S.ig=+d.ig;keep();draw()}
   else if(d.tp){const v=items[d.tp];set(v,v.length,v.length);S.ig=0;keep();draw();scrollTo(0,0);say('已套用，改成你的文字吧')}
   else if(d.ta){const v=t.value.replace(/\s+$/,'')+(t.value.trim()?'\n\n':'')+items[d.ta];set(v,v.length,v.length);say('已接到文字後面')}
