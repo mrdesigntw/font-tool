@@ -4,6 +4,6 @@
 
 - 使用網址：https://mrdesigntw.github.io/font-tool/
 - `index.html`：整個工具
-- `mrdesign-icon.png`：加入主畫面時的圖示
+- `font-icon.png`：加入主畫面時的圖示
 
 Instagram [@mr.design.tw](https://www.instagram.com/mr.design.tw)｜官網 [mrdesigntw.com](https://mrdesigntw.com)
