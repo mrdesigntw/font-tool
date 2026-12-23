@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>MR DESIGN 可愛字型符號工具</title>
+<meta name="claude:search" content="MR DESIGN's Traditional Chinese phone tool that turns typed letters and numbers into fancy Unicode fonts and copies cute symbols, kaomoji and dividers with one tap, and keeps line breaks for Instagram bios and captions. Text can be styled in part, decorated, saved and undone. Quiet French vintage look: brick red lines on ivory paper, the title in a thin wavy frame with two small bows, a vase of flowers, cake, teacup and cupcake. The header links to the studio's Instagram and website. Also known as a fancy text generator, Instagram bio font changer or symbol keyboard.">
+<meta name="description" content="轉換英數字型、複製可愛符號和顏文字，IG 簡介分行也不會跑掉。">
+<meta property="og:title" content="MR DESIGN 可愛字型符號工具">
+<meta property="og:description" content="轉換英數字型、複製可愛符號和顏文字，IG 簡介分行也不會跑掉。">
+<meta property="og:image" content="https://mrdesigntw.github.io/font-tool/mrdesign-icon.png">
+<meta property="og:url" content="https://mrdesigntw.github.io/font-tool/">
+<link rel="apple-touch-icon" href="mrdesign-icon.png">
+<link rel="icon" type="image/png" href="mrdesign-icon.png">
+<meta name="apple-mobile-web-app-title" content="MR DESIGN">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf7ef;--ink:#4a2326;--pink:#ebe5d6;--soft:#eee8db;--line:#cfc0a6;--sun:#a8362b;--mid:#6f4a40;--paper:#fdfbf5;--red:#a8362b;}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "LXGW WenKai TC","PingFang TC","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:900px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+h1{position:absolute;inset:19% 0 auto;margin:0;text-align:center;font-size:24px;line-height:1.25;font-weight:700;color:var(--red)}
+h1 span{display:block}h1 .en{font:600 32px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:var(--ink)}
+.top{background:#f3efe4;overflow:hidden}
+.pl{position:relative;width:min(100%,400px);margin:auto}.pl svg{display:block;width:100%;fill:#fdfbf5;stroke:var(--red);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+nav{display:flex;justify-content:center;gap:10px;padding:4px 0 14px}nav a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--red);border-radius:22px;text-decoration:none}nav svg{width:20px;fill:none;stroke:var(--red);stroke-width:1.8}
+.bar{position:sticky;top:0;z-index:5;background:var(--pink);padding-bottom:4px}
+.bar{border-top:1.5px solid var(--red);padding-top:10px}.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;margin-top:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M0 0v5Q10 13 20 5T40 5V0z' fill='%23ebe5d6'/%3E%3Cpath d='M0 5Q10 13 20 5T40 5' fill='none' stroke='%23a8362b' stroke-width='1.5'/%3E%3C/svg%3E") 50% 0/40px 14px repeat-x;pointer-events:none}
+textarea{display:block;width:100%;height:100px;resize:none;border:1.5px solid var(--red);outline-offset:0;border-radius:18px;padding:12px 16px;background:var(--paper);color:var(--ink);font:20px/1.45 "LXGW WenKai TC","PingFang TC",system-ui,sans-serif}
+textarea::placeholder{color:var(--mid);opacity:1}
+.acts{display:flex;align-items:center;gap:4px;padding:8px 0 4px}
+.acts button{padding:0 12px;border-radius:22px}
+.acts button:disabled{opacity:.45}
+.acts #copy{background:var(--sun);color:#faf7ef;padding:0 20px;margin-left:auto}
+#n{font-size:14px;white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs button{border-radius:22px;white-space:nowrap}
+.tabs [aria-selected=true]{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red);font-weight:700}
+</style>
+<header class="top"><div class="pl"><svg viewBox="0 0 360 200" aria-hidden="true">
+<path d="M18 22Q36.0 13.0 54.0 22.0Q72.0 31.0 90.0 22.0Q108.0 13.0 126.0 22.0Q144.0 31.0 162.0 22.0Q180.0 13.0 198.0 22.0Q216.0 31.0 234.0 22.0Q252.0 13.0 270.0 22.0Q288.0 31.0 306.0 22.0Q324.0 13.0 342.0 22.0Q351.0 38.6 342.0 55.2Q333.0 71.8 342.0 88.4Q351.0 105.0 342.0 121.6Q333.0 138.2 342.0 154.8Q351.0 171.4 342.0 188.0Q324.0 197.0 306.0 188.0Q288.0 179.0 270.0 188.0Q252.0 197.0 234.0 188.0Q216.0 179.0 198.0 188.0Q180.0 197.0 162.0 188.0Q144.0 179.0 126.0 188.0Q108.0 197.0 90.0 188.0Q72.0 179.0 54.0 188.0Q36.0 197.0 18.0 188.0Q9.0 171.4 18.0 154.8Q27.0 138.2 18.0 121.6Q9.0 105.0 18.0 88.4Q27.0 71.8 18.0 55.2Q9.0 38.6 18.0 22.0Z" stroke-width="1.6"/><path d="M26 30Q43.1 22.0 60.2 30.0Q77.3 38.0 94.4 30.0Q111.6 22.0 128.7 30.0Q145.8 38.0 162.9 30.0Q180.0 22.0 197.1 30.0Q214.2 38.0 231.3 30.0Q248.4 22.0 265.6 30.0Q282.7 38.0 299.8 30.0Q316.9 22.0 334.0 30.0Q342.0 45.0 334.0 60.0Q326.0 75.0 334.0 90.0Q342.0 105.0 334.0 120.0Q326.0 135.0 334.0 150.0Q342.0 165.0 334.0 180.0Q316.9 188.0 299.8 180.0Q282.7 172.0 265.6 180.0Q248.4 188.0 231.3 180.0Q214.2 172.0 197.1 180.0Q180.0 188.0 162.9 180.0Q145.8 172.0 128.7 180.0Q111.6 188.0 94.4 180.0Q77.3 172.0 60.2 180.0Q43.1 188.0 26.0 180.0Q18.0 165.0 26.0 150.0Q34.0 135.0 26.0 120.0Q18.0 105.0 26.0 90.0Q34.0 75.0 26.0 60.0Q18.0 45.0 26.0 30.0Z" fill="none" stroke-width="1.3" stroke-dasharray="0 5"/>
+<g transform="translate(29 27) rotate(-28)"><g id="bw"><path d="M0 0C-6-11-19-13-20-6-20 1-9 4 0 0zM0 0C6-11 19-13 20-6 20 1 9 4 0 0z"/><path d="M-1 2C-4 9-8 13-13 16M1 2C4 9 8 13 13 16" fill="none"/><circle r="2.8"/></g></g><g transform="translate(331 27) rotate(28)"><use href="#bw"/></g>
+<g transform="translate(84 170)"><g transform="translate(-3 -24) rotate(-34) scale(.7)"><g id="sp"><path d="M0 0C4-12 4-24 12-36" fill="none"/><path d="M2-10c-8 0-11-5-11-9 7 0 11 3 11 9zM4-16c7 2 12-1 14-6-7-2-12 0-14 6zM6-24c-7-1-9-6-8-10 6 1 9 4 8 10zM12-36c-4-5-2-9 2-11 3 4 2 8-2 11z"/></g></g><g transform="translate(3 -24) rotate(10) scale(-.7 .7) rotate(-34)"><use href="#sp"/></g><path d="M-6 0h12c5-9 5-17 2-25H-8c-3 8-3 16 2 25z"/><path d="M-8-21H8M-2-15c-1 5-1 8 0 11" fill="none"/><g transform="translate(-9 -34) scale(.62)"><g id="fl"><path d="M0-3c-7-6-5-14 0-15 5 1 7 9 0 15z" transform="rotate(0)"/><path d="M0-3c-7-6-5-14 0-15 5 1 7 9 0 15z" transform="rotate(72)"/><path d="M0-3c-7-6-5-14 0-15 5 1 7 9 0 15z" transform="rotate(144)"/><path d="M0-3c-7-6-5-14 0-15 5 1 7 9 0 15z" transform="rotate(216)"/><path d="M0-3c-7-6-5-14 0-15 5 1 7 9 0 15z" transform="rotate(288)"/><circle r="3"/></g></g><g transform="translate(9 -35) scale(.62) rotate(20)"><use href="#fl"/></g><g transform="translate(0 -46) scale(.66) rotate(36)"><use href="#fl"/></g></g>
+<g transform="translate(163 170)"><path d="M-4-13c0 7-3 10-9 13h26c-6-3-9-6-9-13z"/><ellipse cy="-15" rx="31" ry="4"/><path d="M-22-36v19c6 3 38 3 44 0v-19z"/><path d="M-22-33c3 7 8 7 11 0 3 7 8 7 11 0 3 7 8 7 11 0 3 7 8 7 11 0" fill="none"/><path d="M-14-51v15c4 2 24 2 28 0v-15z"/><ellipse cy="-51" rx="14" ry="3"/><path d="M-14-46c3 5 6 5 9 0 3 5 7 5 10 0 3 5 6 5 9 0M-6-52v-8M0-51v-9M6-52v-8M-6-63v-1M0-63v-1M6-63v-1" fill="none"/></g>
+<g transform="translate(231 170)"><ellipse cy="-2" rx="22" ry="3.4"/><path d="M14-19c10-4 11 9-3 10" fill="none"/><path d="M-15-22c0 13 6 19 15 19s15-6 15-19z"/><ellipse cy="-22" rx="15" ry="3.2"/><path d="M-3-30c-5-5 5-8 0-14M5-30c-4-4 4-7 0-11" fill="none"/></g>
+<g transform="translate(283 170)"><path d="M-12-15l3 15H9l3-15z"/><path d="M-6-14l2 13M0-14V-1M6-14l-2 13" fill="none"/><path d="M-13-15c-3-5 0-9 4-9-1-5 2-8 5-8 0-3 2-5 4-6 2 1 4 3 4 6 3 0 6 3 5 8 4 0 7 4 4 9z"/><path d="M-9-24c5 3 12 3 17-1" fill="none"/><circle cy="-41" r="3.4" fill="#a8362b"/></g>
+</svg><h1><span class="en">MR DESIGN</span><span>可愛字型符號工具</span></h1></div><nav><a href="https://www.instagram.com/mr.design.tw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a><a href="https://mrdesigntw.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>官方網站</a></nav></header>
+<div class="bar"><div class="w">
+<textarea id="t" aria-label="輸入文字" placeholder="在這裡打字" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<div class="acts"><button id="undo">復原</button><button id="clear">清空</button><button id="save">收藏</button><span id="n"></span><button id="copy">複製全部</button></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div></div>
+<style>
+main{padding-top:28px;padding-bottom:64px}
+.hint{margin:0 0 12px;color:var(--mid);font-size:15px}
+.r{display:flex;align-items:center;border-bottom:1.5px dashed var(--line)}
+.r .c{flex:1;text-align:left;padding:10px 0;display:block}
+.r small{display:block;font-size:13px;color:var(--mid)}
+.r .v{display:block;font-size:21px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;max-height:4.2em;overflow:hidden}
+.r .a{flex:none;margin-left:12px;padding:0 16px;border-radius:22px;background:var(--soft)}
+.c:active,.g button:active{background:var(--sun);color:#faf7ef}
+.mode{display:flex;background:var(--soft);border-radius:24px;padding:2px;margin-bottom:12px}
+.mode button{flex:1;border-radius:22px}.mode [aria-pressed=true]{background:var(--sun);color:#faf7ef}
+.cw{display:flex;align-items:start;gap:8px}.cw .cats{flex:1;margin-right:0}
+.sb{flex:none;margin-top:3px;padding:0 12px;border-radius:22px;border:1.5px solid var(--line)}
+.sort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.sort button{border-radius:22px;background:var(--soft);white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.sort .drag{background:var(--sun);color:#faf7ef;position:relative;z-index:2;pointer-events:none;box-shadow:0 6px 14px #4a232655}
+.sa{display:flex;gap:8px}.sa button{flex:1;border-radius:22px;background:var(--soft)}.sa [data-done]{background:var(--sun);color:#faf7ef}
+@media(min-width:700px){.sort{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.cats{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 8px;padding:3px 16px;scrollbar-width:none}
+.cats button{flex:none;padding:0 14px;border-radius:22px;background:var(--soft)}
+.cats [aria-pressed=true]{background:var(--pink);box-shadow:inset 0 0 0 1.5px var(--red);font-weight:700}
+#ig{border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px}
+#ig i{width:56px;height:56px;border-radius:50%;background:var(--pink);border:3px solid var(--sun)}
+#ig b{font-weight:400;align-self:center}
+#ig p{grid-column:1/-1;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.4 system-ui,sans-serif;min-height:63px}
+.big{width:100%;min-height:52px;border-radius:26px;background:var(--sun);color:#faf7ef;font-size:18px;margin-bottom:12px}
+.how{padding-left:1.3em;margin:4px 0 0}
+h2{font-size:20px;font-weight:400;margin:20px 0 6px}
+.g+.g{margin-top:12px}
+.g{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+.g button{height:54px;font-size:24px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-family:system-ui,sans-serif}
+.g.k{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.g.f{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.g.l{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.g.k button,.g.l button{font-size:17px;padding:4px 8px;overflow-wrap:anywhere;height:auto;min-height:54px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);border-radius:26px;padding:12px 22px;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .18s;z-index:9;visibility:hidden}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+</style>
+<main class="w" id="m"></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),t=$('t'),m=$('m');
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',az=AZ.toLowerCase(),D='0123456789';
+const cp=n=>String.fromCodePoint(n);
+// up/lo/dg: code point of the first glyph, or a string of glyphs. ex: exceptions
+const mk=(up,lo,dg,ex={})=>{const o={},put=(k,b)=>{if(b==null)return;const a=typeof b=='string'?[...b]:[...k].map((_,i)=>cp(b+i));[...k].forEach((c,i)=>o[c]=ex[c]||a[i])};put(AZ,up);put(az,lo);put(D,dg);return o};
+const math=(b,d,ex)=>mk(b,b+26,d,ex);
+const nums=(zero,one)=>cp(zero)+[...Array(9)].map((_,i)=>cp(one+i)).join('');
+const sq=[...AZ].map((_,i)=>cp(0x1F170+i));
+const F=[
+['黑圓圈',mk(0x1F150,0x1F150,nums(0x24FF,0x2776))],
+['白圓圈',mk(0x24B6,0x24D0,nums(0x24EA,0x2460))],
+['上標小字',mk('ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᑫᴿˢᵀᵁⱽᵂˣʸᶻ','ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᑫʳˢᵗᵘᵛʷˣʸᶻ','⁰¹²³⁴⁵⁶⁷⁸⁹')],
+['小型大寫',mk(null,'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ')],
+['寬體',mk(0xFF21,0xFF41,0xFF10)],
+['粗手寫',math(0x1D4D0)],
+['細手寫',math(0x1D49C,null,{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ',e:'ℯ',g:'ℊ',o:'ℴ'})],
+['空心',math(0x1D538,0x1D7D8,{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'})],
+['襯線粗體',math(0x1D400,0x1D7CE)],
+['襯線斜體',math(0x1D434,null,{h:'ℎ'})],
+['襯線粗斜體',math(0x1D468)],
+['細黑體',math(0x1D5A0,0x1D7E2)],
+['粗黑體',math(0x1D5D4,0x1D7EC)],
+['黑體斜體',math(0x1D608)],
+['黑體粗斜體',math(0x1D63C)],
+['打字機',math(0x1D670,0x1D7F6)],
+['哥德體',math(0x1D504,null,{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'})],
+['粗哥德體',math(0x1D56C)],
+['白方塊',mk(0x1F130,0x1F130)],
+['黑方塊',mk(0x1F170,0x1F170)],
+['括號字',mk(0x249C,0x249C)],
+['圓角手繪',mk('ᗩᗷᑕᗪEᖴGᕼIᒍKᒪᗰᑎOᑭᑫᖇᔕTᑌᐯᗯ᙭Yᘔ','ᗩᗷᑕᗪEᖴGᕼIᒍKᒪᗰᑎOᑭᑫᖇᔕTᑌᐯᗯ᙭Yᘔ')],
+['上下顛倒',mk('∀ᗺƆᗡƎℲ⅁HIſʞ˥WNOԀΌᴚS⊥∩ΛMX⅄Z','ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz'),1]
+];
+// styled glyph back to plain, so styles can be swapped
+const back={};
+for(const [,o] of F)for(const k in o)if(o[k].codePointAt()>127&&!(o[k] in back))back[o[k]]=k;
+const plain=s=>[...s].filter(c=>c!='\uFE0E').map(c=>back[c]||c).join('');
+const conv=(s,[,o,rev])=>{const a=[...plain(s)].map(c=>{const g=o[c]||c,n=g.codePointAt();return n>=0x1F170&&n<=0x1F189?g+'\uFE0E':g});return rev?a.reverse().join('').split('\n').reverse().join('\n'):a.join('')};
+const segs=s=>self.Intl&&Intl.Segmenter?[...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(s)].map(x=>x.segment):[...s];
+const lines=f=>s=>s.split('\n').map(l=>l.trim()?f(l):l).join('\n');
+const join=x=>lines(l=>segs(l).join(x)),wrap=(a,b)=>lines(l=>a+l+b),each=(a,b='')=>lines(l=>segs(l).map(c=>c.trim()?a+c+b:c).join(''));
+// "front|back" pairs wrapped around each line
+const W={
+'蝴蝶結':`୨୧ | ୨୧
+୨♡୧ | ୨♡୧
+⋆୨୧˚ | ˚୨୧⋆
+୨⎯ | ⎯୧
+୨୧⑅ | ⑅୨୧
+⋆ ౨ৎ ˚ | ˚ ౨ৎ ⋆
+₊˚ ౨ৎ | ౨ৎ ˚₊
+𐙚 | 𐙚
+.𐙚 ̊ | ̊ 𐙚.
+⋈ | ⋈
+‿︵୨୧ | ୨୧︵‿
+╭୨୧ | ୨୧╮
+˗ˏˋ ୨୧ | ୨୧ ˎˊ˗`,
+'愛心':`♡ | ♡
+♡₊˚ | ˚₊♡
+ʚ♡ɞ | ʚ♡ɞ
+⸜♡⸝ | ⸜♡⸝
+꒰♡꒱ | ꒰♡꒱
+˗ˏˋ ♡ | ♡ ˎˊ˗
+⊹ ♡ | ♡ ⊹
+⋆｡˚♡ | ♡˚｡⋆
+ᰔ | ᰔ
+ᥫ᭡ | ᥫ᭡
+ღ | ღ
+❥ | ❥
+➳♡ |
+₊˚⊹♡ |
+༺♡ | ♡༻
+── ♡ | ♡ ──
+♡‧₊˚ | ˚₊‧♡`,
+'星星':`✧･ﾟ: | :･ﾟ✧
+✧ | ✧
+✦ | ✦
+⋆｡°✩ | ✩°｡⋆
+⋆˚✮ | ✮˚⋆
+₊✩‧₊ | ₊‧✩₊
+✧˖° | °˖✧
+⋆˙⟡ | ⟡˙⋆
+⟡ ݁₊ . | . ₊ ݁⟡
+⊹₊⋆ | ⋆₊⊹
+˗ˏˋ ★ | ★ ˎˊ˗
+★彡 | 彡★
+☆ミ | 彡☆
+.⋆｡⋆☆ | ☆⋆｡⋆.
+‧₊˚ ✩ | ✩ ˚₊‧
+── .✦ | ✦. ──
+⊹ ࣪ ˖ | ˖ ࣪ ⊹`,
+'月亮天空':`⋆｡˚ ☽ | ☾ ˚｡⋆
+☽ | ☾
+⋆⁺₊⋆ ☾ | ☽ ⋆₊⁺⋆
+☾⋆⁺₊ | ₊⁺⋆☽
+☁︎｡⋆ | ⋆｡☁︎
+₊˚ ☁︎ | ☁︎ ˚₊
+☼ | ☼
+⋆☀︎｡ | ｡☀︎⋆
+༄ | ༄
+꩜ | ꩜
+❅ | ❅
+⋆꙳❅ | ❅꙳⋆
+❆ ⋆｡˚ | ˚｡⋆ ❆`,
+'花草':`✿ | ✿
+❀ | ❀
+⋆˚✿˖° | °˖✿˚⋆
+˚ ༘ ⋆｡˚ ❀ | ❀ ˚｡⋆ ༘ ˚
+✿⋆༘ | ༘⋆✿
+⚘ | ⚘
+ꕤ | ꕤ
+ꕥ | ꕥ
+𓂃 | 𓂃
+𓂃 ✿ | ✿ 𓂃
+𖤣𖥧 | 𖥧𖤣
+𖡼 | 𖡼
+❦ | ❦
+❁ ᴗ | ᴗ ❁
+🙵`.replace('\n🙵',''),
+'動物':`ʕ•ᴥ•ʔ | ʕ•ᴥ•ʔ
+ʕ•ᴥ•ʔ♡ |
+ʕっ•ᴥ•ʔっ ♡ |
+₍ᐢ..ᐢ₎ | ₍ᐢ..ᐢ₎
+₍ᐢ. .ᐢ₎ ♡ |
+ฅ^•ﻌ•^ฅ | ฅ^•ﻌ•^ฅ
+ฅ | ฅ
+ᓚᘏᗢ | ᓚᘏᗢ
+૮꒰ | ꒱ა
+૮₍ | ₎ა
+𓆝 𓆟 | 𓆟 𓆝
+𓇼 ⋆｡˚ | ˚｡⋆ 𓇼
+𓆉 | 𓆉
+εїз | εїз
+ʚїɞ | ʚїɞ`,
+'翅膀皇冠':`ʚ | ɞ
+꒰ა | ໒꒱
+꒰ঌ | ໒꒱
+˚₊‧꒰ა | ໒꒱‧₊˚
+𓆩 | 𓆪
+𓆩♡𓆪 | 𓆩♡𓆪
+𓆩⟡ | ⟡𓆪
+༺ | ༻
+꧁ | ꧂
+♔ | ♔
+♕ | ♕
+⋆♔⋆ | ⋆♔⋆
+ଘ | ଓ`,
+'括號':`［|］
+「|」
+『|』
+【|】
+〖|〗
+《|》
+〈|〉
+〔|〕
+﹝|﹞
+꒰ | ꒱
+⸜ | ⸝
+⸝⸝ | ⸜⸜
+❨ | ❩
+⟦ | ⟧
+⟨ | ⟩
+❝ | ❞
+❛ | ❜
+⌜ | ⌟
+⌞ | ⌝
+﹁|﹂
+⊱ | ⊰
+« | »
+˗ˏˋ | ˎˊ˗
+˗ˏˋ ꒰ | ꒱ ˎˊ˗
+⊂ | ⊃`,
+'線條箭頭':`── | ──
+┈┈ | ┈┈
+・・・ | ・・・
+┊ | ┊
+│ | │
+～ | ～
+· · ─ | ─ · ·
+‿︵‿ | ‿︵‿
+── ⋆⋅ | ⋅⋆ ──
+┈ ⊹ | ⊹ ┈
+╰┈➤ |
+➳ |
+➤ |
+⤷ |
+↳ |
+▸ |
+▹ | ◃
+» | «
+⌇ |
+✎ |
+☞ | ☜
+◆ | ◆
+◇ | ◇
+● |
+○ |`
+};
+const DG={};
+for(const k in W)DG[k]=W[k].split('\n').map(x=>{const [a,b]=x.split('|');return ['',wrap(a,b.trim()?b:'')]});
+DG['字間底線']=[['字距拉開',join(' ')],['中間加點',join('・')],['中間加愛心',join('♡')],['中間加星星',join('⋆')],['底線',each('','\u0332')],['刪除線',each('','\u0336')],['波浪線',each('','\u0330')],['上方小點',each('','\u0307')],['直排',s=>segs(s.replace(/\n/g,'')).join('\n')]];
+const sp=s=>s.trim().split(/\s+/),ln=s=>s.trim().split('\n');
+const SY={
+'星星':sp('✧ ✦ ⟡ ☆ ★ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ⋆ ⭒ ⭑ ✡ ✢ ✣ ✤ ✥ ✱ ✲ ✳ ✴ ✵ ✶ ✷ ✸ ✹ ✺ ✻ ✼ ✽ ❇ ❈ ❉ ❊ ❋ ⁂ ⁎ ＊ 𖤐 ⊹ ₊ ˚ ° ｡ ﾟ ･ ꙳'),
+'愛心':sp('♡ ♥ ❤ ❥ ❣ ღ ʚɞ ۵ ᰔ ᥫ᭡ ♡̷ ೀ დ ꨄ ꕤ ₊♡ ♡₊˚ ˚ʚ♡ɞ˚ ⸜♡⸝ ꒰♡꒱'),
+'花草':sp('✿ ❀ ❁ ✾ ❃ ❊ ✤ ✽ ⚘ ꕥ ꕤ 𖡼 𖤣 𖥧 𓇬 𓆸 𓇢 𓇗 𓇕 ☘ ❦ ❧ ☙ 𓂃 𓋼 𓍊 ⸙ ೃ ✻ 𖧷 𓇼'),
+'日月天氣':sp('☽ ☾ ☼ ☀ ☁ ☂ ☃ ❄ ❅ ❆ ☄ ⏾ 𖤓 𓇻 ⛅ ϟ ☇ ♨ 𓂃 ༄ ꩜ ≋ 〰'),
+'動物':sp('𓃠 𓃟 𓃰 𓃱 𓃵 𓃹 𓆉 𓆏 𓆝 𓆟 𓆞 𓆡 𓇼 𓆈 𓅓 𓅪 𓅰 𓅭 𓅿 𓆤 𓆣 𓆦 ʚїɞ Ƹ̵̡Ӝ̵̨̄Ʒ ଳ ⋆𓆝 𐂂 ᓚᘏᗢ'),
+'蝴蝶結':sp('୨୧ ୨♡୧ 𐙚 ౨ৎ ⋈ ꔫ ʚɞ ɞ ʚ ꒰ ꒱ ୭ ˎˊ˗ ˗ˏˋ ⸝⸝ ⸜ ⸝ ଘ ꪔ̤̮ ᵕ̈ ⍤⃝ ☺ ☻ ㋡ ᐢ..ᐢ ꒰ᐢ..ᐢ꒱'),
+'點與線':sp('· • ● ○ ◌ ◍ ◎ ◉ ⋮ ⋯ ⋰ ⋱ ⁖ ⁘ ⁙ ⁚ ⁛ ⁝ ⁞ ⸪ ⸫ ܀ ⌇ ⦚ ︴ ⎯ ⏤ 〰 ╰ ╯ ╭ ╮ │ ┊ ┆ ╎ ∿ ～'),
+'箭頭':sp('→ ← ↑ ↓ ↗ ↘ ↙ ↖ ⇢ ⇠ ➛ ➜ ➝ ➞ ➤ ➳ ➵ ➸ ⤷ ⤶ ↳ ↲ ⤿ ⟶ ⟵ ⇝ ↝ ↬ ↫ ⇾ ▸ ▹ ► ▷ ◂ ◃ ▾ ▴ ➺ ⌲ 𓂃➤'),
+'括號':sp('「 」 『 』 【 】 〖 〗 〔 〕 〈 〉 《 》 ﹁ ﹂ ﹃ ﹄ ⌜ ⌟ ⌞ ⌝ ❛ ❜ ❝ ❞ ꒰ ꒱ ❨ ❩ ⦅ ⦆ ⟦ ⟧ ⧼ ⧽ ⁅ ⁆ ꧁ ꧂'),
+'圖形':sp('◆ ◇ ◈ ❖ ■ □ ▢ ▣ ▪ ▫ ◼ ◻ ▲ △ ▼ ▽ ◢ ◣ ◤ ◥ ◐ ◑ ◒ ◓ ◔ ◕ ◖ ◗ ◯ ⬡ ⬢ ⬟ ⬠ ⏣ ⌬ ♢ ♤ ♧'),
+'音樂':sp('♩ ♪ ♫ ♬ ♭ ♮ ♯ 𝄞 𝄢 𝄪 ⏮ ⏭ ⏸ ▶ ◀ ↻ ↺ ⇄ ılı ıllı ⚡︎ 𝄃𝄃𝄂 ⏻'),
+'小圖示':sp('✓ ✔ ✗ ✘ ☑ ☐ ✎ ✐ ✏ ✒ ✂ ✉ ☎ ☏ ⌂ ⌚ ⌛ ⚙ ⚖ ⚗ ♔ ♕ ♖ ♚ ♛ ☕ 𓌉 𓎩 𓊝 ✈ ⚓ ⌘ ⌗ № ℡ ™ © ® ℃ ∞ ※ § † ‡ ¿ ¡ ‼ ⁉'),
+'分隔線':ln(`
+⋆｡°✩⋆｡°✩⋆｡°✩
+┈┈┈┈․° ☁︎ °․┈┈┈┈
+─── ⋆⋅☆⋅⋆ ───
+⊱ ────── {.⋅ ✯ ⋅.} ────── ⊰
+˚₊‧꒰ა ♡ ໒꒱ ‧₊˚
+･ ｡ﾟ☆: *.☽ .* :☆ﾟ. ･
+✧･ﾟ: *✧･ﾟ:* *:･ﾟ✧*:･ﾟ✧
+── .✦ ── .✦ ── .✦
+୨୧┈┈┈┈┈┈┈┈┈┈┈┈୨୧
+╭──────── ♡ ────────╮
+╰──────── ♡ ────────╯
+𓂃𓂃𓂃𓊝 𓄹𓄺𓂃𓂃𓂃
+‿︵‿︵‿୨♡୧‿︵‿︵‿
+✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿
+𓇼 ⋆｡˚ 𓆝⋆｡˚ 𓇼
+┊ ┊ ┊ ┊ ☾ ┊ ┊ ┊ ┊
+°‧⋆.ೃ࿔*:･
+▁ ▂ ▃ ▄ ▅ ▄ ▃ ▂ ▁`)
+};
+const KA={
+'開心':ln(`
+(๑˃̵ᴗ˂̵)و
+(*´▽\`*)
+ヽ(●´∀\`●)ﾉ
+(ﾉ>ω<)ﾉ
+٩(ˊᗜˋ*)و
+(＾▽＾)
+(´｡• ᵕ •｡\`)
+⸜(｡˃ ᵕ ˂ )⸝♡
+(≧◡≦)
+ᕕ( ᐛ )ᕗ
+(∩^o^)⊃━☆
+(˶ᵔ ᵕ ᵔ˶)`),
+'愛心':ln(`
+(｡♥‿♥｡)
+(´,,•ω•,,)♡
+( ˘ ³˘)♥
+(づ￣ ³￣)づ
+(っ˘з(˘⌣˘ )
+♡(ӦｖӦ｡)
+(⁄ ⁄•⁄ω⁄•⁄ ⁄)
+(⸝⸝⸝>﹏<⸝⸝⸝)
+(,,>﹏<,,)
+(ɔˆ ³(ˆ⌣ˆc)`),
+'動物':ln(`
+ʕ•ᴥ•ʔ
+ʕ￫ᴥ￩ʔ
+ʕっ•ᴥ•ʔっ
+(=^･ω･^=)
+(=①ω①=)
+ฅ^•ﻌ•^ฅ
+ฅ(˶ᵔ ᵕ ᵔ˶)ฅ
+/ᐠ｡ꞈ｡ᐟ\\
+₍ᐢ. .ᐢ₎
+(\\(•ω•)/)
+U・ᴥ・U
+(・⊝・)
+（・(ｪ)・）
+૮ ˶ᵔ ᵕ ᵔ˶ ა`),
+'難過':ln(`
+(｡•́︿•̀｡)
+(╥﹏╥)
+(´；ω；\`)
+｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡
+(ಥ﹏ಥ)
+( ´•̥̥̥ω•̥̥̥\` )
+(っ˘̩╭╮˘̩)っ
+( •̯́ ₃ •̯̀)`),
+'生氣':ln(`
+(╬ Ò﹏Ó)
+(｀へ´)
+(╯°□°）╯︵ ┻━┻
+┬─┬ノ( º _ ºノ)
+(¬_¬)
+(눈_눈)
+( ｡ •̀ ᴖ •́ ｡)
+ヽ(｀Д´)ﾉ`),
+'其他':ln(`
+¯\\_(ツ)_/¯
+(・・?)
+Σ(°ロ°)
+(⊙_⊙)
+(￣▽￣)ノ
+m(_ _)m
+(-ω-) zzZ
+(ง •̀_•́)ง
+( •̀ ω •́ )✧
+(⌐■_■)
+(￣ω￣;)
+_(:3」∠)_`)
+};
+const txt=s=>/^\p{Emoji}$/u.test(s)&&!/^\p{Emoji_Presentation}$/u.test(s)?s+'\uFE0E':s;
+// Extra sets, one item per line or space separated; merged into SY and KA. Phone emoji are filtered out.
+const MORE={
+'愛心':[...sp('❦ ❧ ༺♡༻ ε♡з ⑅♡⑅ ♡⃛ ♡̆̈ ♡⃝ ໒꒱ ༘♡ ♡゙ ❤︎ ♥︎ ₊˚⊹♡ ♡₊˚⊹ ⋆˙⟡♡ ʚ♡ɞ ꒰ა♡໒꒱ ლ ➳♡ ♡⸝⸝ ⸝⸝♡ ♡ྀི ·͙*̩̩͙♡')],
+'星星':[...sp('⁺ ˖ ⍣ ⋆｡˚ ˚₊‧ ‧₊˚ ⋆⁺₊ ⁺₊✧ ✧˖° ˚✧₊⁎ ⊹₊⋆ ⋆˙⟡ ✧˖°. ⋆｡°✩ ˖⁺‧₊˚ ₊˚✧ .⋆｡⋆☆˚｡⋆｡ ˗ˏˋ★ˎˊ˗ ⋆✴︎˚｡⋆ ₊✩‧₊ ☆彡 ‧₊˚✩彡 ミ☆ ★彡 ₊⊹')],
+'花草':[...sp('⚜ ❇ ✿̊ ❀⃝ ✿｡ ❁⃘ ⋆✿⋆ ✿⑅ ༘⋆✿ ✿⋆༘ ⋆˚✿˖° ❀༉ ✿ϋ 𓍯 𓍢ִ໋ ˚❀༉‧₊˚. ⚘݄ ❀˖° 𓇚 𓆭 𓆰 𓇣 ᨒ↟ 𖠰 ⋆❀⋆ .𖥔')],
+'日月天氣':[...sp('⛆ ༓ ⋆⁺₊⋆☾ ☾⋆⁺₊ ☁︎ ☀︎ ☾︎ ☽︎ ⋆⁺₊⋆☾⋆⁺₊⋆ ⋆｡ﾟ☁︎｡⋆ ☁︎⋆｡° ☾₊‧⁺˖⋆ ⋆☀︎｡ ⋆⁺｡˚☽˚｡⁺⋆ ｡☁︎｡ 𖣠 ☂︎｡˚ ⋆❆⋆')],
+'動物':[...sp('𐂯 ᘏ ᘛ⁐̤ᕐᐷ 𓆙 𓆌 𓆊 𓆧 𓅮 𓅯 𓅷 𓅸 𓄿 𓃒 𓃗 𓃘 𓃚 𓃥 𓃦 𓃬 𓃭 𓃻 𓄇 𓆇 𓆛 𓆜 ⋆𓆉⋆ ˖°𓇼 𓆡⋆.˚ ₊˚𓆝⊹ ⋌༼•̀⌂•́༽⋋ εïз')],
+'蝴蝶結':[...sp('୨ ୧ ᰔᩚ ⋆୨୧˚ ୨⎯ ⎯୧ ⑅ ꒷ ꒦ ︶ ︵ ‿ ⁀ ⏝ ⏜ ⋆౨ৎ˚⟡˖ ₊˚⊹ᰔ ୨ৎ ₊୨୧₊ ˚₊୨୧₊˚ ‧₊˚౨ৎ⊹ ⋆𐙚₊˚⊹ .𐙚‧ ୨୧⑅ ⑅୨୧⑅ ˚୨୧⋆｡˚⋆ ⋈♡ ᡣ𐭩 𐭩 ʚ୨୧ɞ')],
+'皇冠翅膀':[...sp('♔ ♕ ♚ ♛ 𓆩♡𓆪 𓆩♕𓆪 𓆩✧𓆪 𓆩꩜𓆪 ⋆♔⋆ ˚₊♔₊˚ ₊˚♕˚₊ ✧♕✧ ʚ♔ɞ ༺♔༻ ༺♕༻ ꒰♔꒱ 𐦍 ꒰ა ໒꒱ ꒰ა☆໒꒱ ˚₊‧꒰ა☆໒꒱‧₊˚ εїз ଓ ଓ༉ ˚｡⋆♔⋆｡˚ ♛⋆｡˚ 𓆩⋆𓆪 𖤓♕𖤓'),'꒰ა ♔ ໒꒱','ʚ 𐙚 ɞ'],
+'甜點飲料':[...sp('𖠚ᐝ ☕︎ 𓌉◯𓇋 𓎩 𓌈 𓏊 𓏵 𓎡 𓎤 𓏖 ♨︎ ◍ ⊙ ϙ °ϙ° ۵ 𖦹 ꩜⋆ ☕︎⋆｡˚ 𓌉⋆ ౨ৎ◍ 𓐐 𓐍'),'₊˚ ☕︎ ₊˚','╭( ๐_๐)╮','c[_]♡','c[~]','꒰ ☕︎ ꒱','𓌉 ♡ 𓇋'],
+'括號':[...sp('⌒ ⁽ ⁾ ₍ ₎ ﹝ ﹞ ⟨ ⟩ ❪ ❫ ❴ ❵ ❬ ❭ ❮ ❯ ⊂ ⊃ ⸢ ⸥ ⸤ ⸣ ﹙ ﹚ ﹛ ﹜ ༺ ༻ ⁌ ⁍ ❲ ❳ ⧚ ⧛ ⦑ ⦒ ⦗ ⦘ ﴾ ﴿ «  »'),'꒰ᐢ⸝⸝ ⸝⸝ᐢ꒱','₍ᐢ ᐢ₎','˗ˏˋ ˎˊ˗','⊹ ࣪ ˖ ˖ ࣪ ⊹','⸝⸝ ⸜⸜','「♡ ♡」','꒰ঌ ໒꒱','╰┈➤','⟡ ⟡'],
+'點與線':[...sp('‧ ∙ ⋅ ・ ∘ ◦ ⦁ ⚬ ⊙ ⁕ ⁑ ※ ˗ ⸝⸝ ᐧ ⠂ ⠄ ⣀ ┄ ┈ ─ ━ ═ ┃ ║ ┋ ┇ ╌ ╍ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼ ╔ ╗ ╚ ╝ ﹋ ﹌ ﹏ ︴ ｜ ╱ ╲ ╳')],
+'箭頭':[...sp('⇄ ⇅ ⇆ ⇇ ⇉ ⇐ ⇒ ⇑ ⇓ ⇔ ⇛ ⇚ ⇦ ⇨ ⇧ ⇩ ⟳ ⟲ ↱ ↰ ↴ ↵ ⤵ ⤴ ➔ ➙ ➟ ➠ ➢ ➣ ➥ ➦ ➧ ➨ ➲ ➶ ➷ ➹ ➴ ➻ ➼ ➽ ➾ ╰┈➤ ˚₊·͟͟͞͞➳❥ ──➤ ➳❥ ━━➤ ⌲⋆ »»—— ——««')],
+'圖形':[...sp('⬒ ⬓ ◧ ◨ ◩ ◪ ◫ ◭ ◮ ◸ ◹ ◺ ◿ ⬖ ⬗ ⬘ ⬙ ⬚ ⬛︎ ⬜︎ ▤ ▥ ▦ ▧ ▨ ▩ ░ ▒ ▓ █ ▌ ▐ ▀ ▄ ♠︎ ♣︎ ♥︎ ♦︎ ◜ ◝ ◞ ◟ ◠ ◡ ⦿ ⊚ ⊛ ⊕ ⊖ ⊗ ⌾')],
+'數字':[...sp('① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ ⑩ ❶ ❷ ❸ ❹ ❺ ❻ ❼ ❽ ❾ ❿ ⓵ ⓶ ⓷ ⓸ ⓹ ⓺ ⓻ ⓼ ⓽ ⓾ ⒈ ⒉ ⒊ ⒋ ⒌ ⒍ ⒎ ⒏ ⒐ ⒑ ⑴ ⑵ ⑶ ⑷ ⑸ ⑹ ⑺ ⑻ ⑼ ⑽ Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ Ⅸ Ⅹ Ⅺ Ⅻ ⅰ ⅱ ⅲ ⅳ ⅴ ㊀ ㊁ ㊂ ㊃ ㊄ ㊅ ㊆ ㊇ ㊈ ㊉ ½ ⅓ ¼ ⅔ ¾')],
+'聖誕冬天':[...sp('❄︎ ❅ ❆ ☃︎ ☃ ꙳ ❉ ❋ ✻ 𖠰 𖥧 ⋆❆⋆ ❅⋆｡˚ ꙳⋆❅ ₊˚❆˚₊ ⋆꙳❅*❆ ⋆꙳•❅*‧'),...ln(`
+⸝⸝ ❄︎ ⸝⸝
+⋆｡‧˚ʚ☃︎ɞ˚‧｡⋆
+☃︎ ⋆｡˚ ❅
+(∗ ˊωˋ ∗)❆
+❅ ( ˶ˆᗜˆ˵ ) ❅
+*<|:-)
+(っ˶ᵔ ᵕ ᵔ˶)っ❅
+┈┈ ❅ ┈┈ ❆ ┈┈ ❅ ┈┈
+❆ ──── ☃︎ ──── ❆
+⋆꙳ ─── ❅ ─── ꙳⋆
+. ❅ .˚ . ❆ . ˚. ❅ .
+⋆꙳ Merry Christmas ꙳⋆
+❅ Happy New Year ❅`)],
+'萬聖秋天':[...sp('☠︎ ⚰︎ ༒ ༒︎ 𖣔 ꧁༒꧂ 𓆩🕷𓆪 ᗢ ⚸ ☾⋆ 𖤛 ⛧ ⸸ 𓉸').filter(s=>!s.includes('🕷')),...ln(`
+ᗜ_ᗜ
+( ⚆ _ ⚆ )
+[¬º-°]¬
+(°ロ°)☠︎
+/|\\ ^._.^ /|\\
+⋆⁺₊⋆ ☠︎ ⋆⁺₊⋆
+─── ⋆ ☾ ⋆ ───
+☾ ⋆ ┈┈ ᗢ ┈┈ ⋆ ☾`)],
+'現成組合':ln(`
+⋆˚✿˖°
+⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹
+⋆.˚ ✮ ⋆.˚
+˚ ༘ ⋆｡˚ ❀
+‧₊˚ ☁︎ ⋅ ♡ 𓂃 ࣪ ִֶָ☾.
+₊ ⊹ . ݁ ˖ . ݁
+⋆ ˚｡⋆୨♡୧⋆ ˚｡⋆
+˗ˏˋ ♡ ˎˊ˗
+˗ˏˋ ꒰ ♡ ꒱ ˎˊ˗
+⊹ ࣪ ˖ ୨୧ ˖ ࣪ ⊹
+✦ . 　⁺ 　 . ✦
+. ݁₊ ⊹ . ݁ ⟡ ݁ . ⊹ ₊ ݁.
+₊˚ ✧ ‿︵‿୨୧‿︵‿ ✧ ₊˚
+⋆ ˚ ꩜ ｡ ⋆୨୧˚
+꒰ঌ ♡ ໒꒱
+𓂃 ࣪˖ ִֶָ𐀔
+⋆ ౨ৎ ˚⟡˖ ࣪
+✧˖°. ꒰ ☾ ꒱ .°˖✧`),
+'分隔線':ln(`
+♡ ───────────── ♡
+✦ ───── ⋆⋅☆⋅⋆ ───── ✦
+━━━━━━ ✧ ━━━━━━
+┈┈ ꒰ ♡ ꒱ ┈┈
+꒷꒦꒷꒦꒷꒦꒷꒦꒷꒦꒷
+⏝⏝︶⏝︶ ୨୧ ︶⏝︶⏝⏝
+︵‿︵‿︵‿︵‿︵
+ꕤ ─── ꕤ ─── ꕤ ─── ꕤ
+── ⋆｡°✿ ✿°｡⋆ ──
+⊹˚₊‧───────────‧₊˚⊹
+· · ─ ·𖥸· ─ · ·
+◇─◇──◇────◇──◇─◇
+═══ ⋆★⋆ ═══
+‧͙⁺˚*･༓☾ ☽༓･*˚⁺‧͙
+˖ ࣪⊹ ─── ☁︎ ─── ⊹ ࣪˖
+• ┈ ┈ ┈ ┈ ┈ ┈ ┈ ┈ •
+☆━━━━━━━━━━━━☆
+╔═══ ♡ ═══╗
+╚═══ ♡ ═══╝
+╭┈┈┈┈┈ ୨୧ ┈┈┈┈┈╮
+╰┈┈┈┈┈ ୨୧ ┈┈┈┈┈╯
+┊ ⋆ ┊ . ┊ ☆ ┊ . ┊ ⋆ ┊
+✄┈┈┈┈┈┈┈┈┈┈┈
+𖥧 𖤣 𖥧 𖡼 𖥧 𖤣 𖥧
+ʚɞ ⁺˖ ⸝⸝ ┈┈┈ ⸝⸝ ˖⁺ ʚɞ
+～～～～～ ♡ ～～～～～`)
+};
+const MOREK={
+'小熊':ln(`
+ʕ•ᴥ•ʔ
+ʕง•ᴥ•ʔง
+ʕ ᵔᴥᵔ ʔ
+ʕ•̀ ω •́ʔ
+ʕ•̀ω•́ʔ✧
+ʕ•̀ o •́ʔ
+ฅʕ•̫͡•
+ฅʕ•̫͡•ʔฅ
+ʕ·͡ˑ·ཻʔ
+ʕ·͡ˑ·ཻʔ ୧
+ʕ̢·͡˔·ོɁ̡̣
+´•ᴥ•\`
+ʕ·ᴥ·ʔ
+ʕ￫ᴥ￩ʔ
+ʕっ•ᴥ•ʔっ
+ʕ´•ᴥ•\`ʔ
+=͟͟͞͞ʕ•̫͡ ·ʔ
+ʕ•̫͡•ʕ*̫͡*ʕ•͓͡•ʔ-̫͡-ʕ•̫͡•ʔ*̫͡*ʔ-̫͡-ʔ
+=͟͟͞͞ʕ•̫͡ ·ʔ=͟͟͞͞ʕ•̫͡ ·ʔ=͟͟͞͞ʕ•̫͡ ·ʔ=͟͟͞͞ʕ•̫͡ ·ʔ=͟͟͞͞ʕ•̫͡ ·ʔ`),
+'小爪小臉':ln(`
+ฅ ˙ϖ˙ ฅ
+˘ฅ
+•ɷ•
+˙Ⱉ˙ฅ
+˃̶͈ ˂̶͈ ฅ
+ฅ ̳͒•ˑ̫• ̳͒ฅ
+๐˙Ⱉ˙๐
+՞• •՞
+ฅ˙Ꙫ˙ฅ
+˙ɷ˙
+꒰⌯•⌯꒱
+⚇
+˙Ꙫ˙
+ଲ ̊ଳ ̊`),
+'開心':ln(`
+(•ᴗ•)
+(◍•ᴗ•◍)
+(˶˃ᵕ˂˶)
+⸜(｡˃ᵕ˂)⸝
+ᵔᴥᵔ
+ᵔᵕᵔ
+•ᴗ•
+◡̈
+˘ᵕ˘
+˙ᵕ˙
+꒪ꇴ꒪
+(｡•ᴗ•｡)
+´ ꒳ \`
+(*≧▽≦)
+(๑>◡<๑)
+(๑¯◡¯๑)
+( ´ ▽ \` )ﾉ
+♪(´▽｀)
+\\(^o^)/
+(ノ◕ヮ◕)ノ*:･ﾟ✧
+(*＾-＾*)
+( ˶'ᵕ'˶)
+₍₍ ◝(•̀ㅂ•́)◟ ⁾⁾
+(๑•̀ㅂ•́)و✧`),
+'愛心':ln(`
+(´▽\`ʃ♡ƪ)
+(♡˙︶˙♡)
+(灬º‿º灬)♡
+(◍•ᴗ•◍)❤︎
+♡( ◡‿◡ )
+(*˘︶˘*).｡.:*♡
+( ˶ˆ꒳ˆ˵ )♡
+⸜(｡˃ᵕ˂)⸝♡
+(๑ơ ₃ ơ)♡
+(⁎⁍̴̛ᴗ⁍̴̛⁎)♡`),
+'貓咪':ln(`
+ᓚᘏᗢ
+₍˄•༝•˄₎
+^. .^
+ฅ^._.^ฅ
+(=^･^=)
+/ᐠ - ˕ -マ
+/ᐠ˵- ᴗ -˵マ
+₍^. .^₎⟆
+ฅ(•ㅅ•)ฅ
+(=˃ᆺ˂=)
+≽^•⩊•^≼
+≽^- ˕ -^≼
+ก₍⸍⸌̣ʷ̣̫⸍̣⸌₎ค
+ᨐฅ
+(ﾉ=ΦωΦ)ﾉ
+/ᐠ. .ᐟ\\ฅ`),
+'狗狗兔子':ln(`
+ᕱ⑅ᕱ
+ᕱᕱ
+ᙏ̤̫͚
+ᐡ ᐧ ﻌ ᐧ ᐡ
+૮ • ﻌ - ა
+૮₍˶ᵔᵕᵔ˶₎ა
+₍ᐢ•ﻌ•ᐢ₎
+U ´ᴥ\` U
+▼・ᴥ・▼
+૮꒰ ˶• ༝ •˶꒱ა
+꒰ᐢ. .ᐢ꒱
+₍ᐢ..ᐢ₎
+ᐢ..ᐢ
+₍ᐢ ›̥̥̥ ༝ ‹̥̥̥ ᐢ₎
+/)/)
+(\\_/)
+૮ . . ྀིა
+⁽⁽◝( ᐢ. .ᐢ )◜⁾⁾`),
+'動物':ln(`
+ʕ·ᴥ·ʔ
+ʕ•̀ω•́ʔ✧
+ʕ´•ᴥ•\`ʔ
+(・Θ・)
+( ˙⊝˙ )
+(°▽°)/𓆝
+𓆝 𓆟 𓆞 𓆝 𓆟
+<º)))><
+~>°)~~~
+(ᵔᴥᵔ)
+(´(oo)\`)
+🐾`).filter(s=>s!='🐾'),
+'驚訝':ln(`
+(°ロ°)
+(⊙o⊙)
+Σ(ﾟДﾟ)
+w(°ｏ°)w
+(・o・)
+( ꒪Д꒪)ノ
+(◎_◎;)
+∑(O_O;)
+ヽ(ﾟДﾟ)ﾉ
+( ⊙‿⊙)
+(ʘᗩʘ')
+⊙△⊙`),
+'難過':ln(`
+(´•̥ ω •̥\` )
+( ｡ •́ - •̀ ｡)
+(ㄒoㄒ)
+(T_T)
+(;´༎ຶД༎ຶ\`)
+( ˃̣̣̥᷄⌓˂̣̣̥᷅ )
+(｡ﾉω＼｡)
+.·´¯\`(>▂<)´¯\`·.
+( ⚈̥̥̥̥̥́⌢⚈̥̥̥̥̥̀)
+(个_个)`),
+'生氣':ln(`
+( ˶°ㅁ°) !!
+(ノಠ益ಠ)ノ
+凸(\`0´)凸
+ヽ( \`д´*)ノ
+(・\`ω´・)
+(눈‸눈)
+( ≖ \\ ≖ )
+٩(╬ʘ益ʘ╬)۶
+(¬\`‸´¬)`),
+'其他':ln(`
+(´-ω-\`)
+(∪｡∪)｡｡｡zzZ
+(っ- ‸ - ς)
+( ˘ω˘ )
+(・_・ヾ
+¯\\(°_o)/¯
+(￣^￣)ゞ
+( ´_ゝ\`)
+ε=ε=┌(;*´Д\`)ﾉ
+♪┏(・o･)┛♪
+( ^_^)o自自o(^_^ )
+(｀・ω・´)ゞ
+( •_•)>⌐■-■
+ヾ(＾-＾)ノ
+(^з^)-☆`)
+};
+const clean=a=>[...new Set(a.map(txt))].filter(s=>!/\p{Emoji_Presentation}(?!\uFE0E)/u.test(s));
+for(const [o,x] of [[SY,MORE],[KA,MOREK]]){for(const k in x)o[k]=[...(o[k]||[]),...x[k]];for(const k in o)o[k]=clean(o[k])}
+{const d=SY['分隔線'];delete SY['分隔線'];SY['分隔線']=d}{const d=KA['其他'];delete KA['其他'];KA['其他']=d}
+// short glyphs in a tight grid, combinations in wider cells
+const lay=a=>[['',s=>segs(s).length<=2],['k',s=>segs(s).length>2&&segs(s).length<=11],['l',s=>segs(s).length>11]].map(([c,f])=>[a.filter(f),c]).filter(x=>x[0].length).map(x=>grid(...x)).join('');
+const TABS=['字型','裝飾','符號','顏文字','分行','我的'];
+// Blank lines and leading spaces get an invisible glyph so a paste keeps them; spaces before a break are dropped
+const BL='\u2800';
+const brk=s=>S.br==2||!s.includes('\n')?s:s.split('\n').map(l=>{l=l.replace(/[ \t\u3000]+$/,'').replace(/^[ \u3000]+/,x=>BL.repeat(x.length));return !l?BL:S.br==1&&!l.endsWith(BL)?l+BL:l}).join('\n');
+const BR=[['一般','空白行會保留，行尾多餘的空格會清掉。'],['加強','每一行結尾都多放一個隱形字元。「一般」貼上後還是黏在一起時再用，每行會多算 1 個字。'],['不處理','照原本打的內容複製。']];
+const S={text:'MR DESIGN',tab:0,cat:'星星',kat:'開心',ins:false,dg:'蝴蝶結',stack:false,raw:null,br:0,recent:[],saved:[],...(()=>{try{return JSON.parse(localStorage.cuteText)||{}}catch{return{}}})()};
+const hist=[];let last='',sel=null,items=[],tm,typing=0;
+const keep=()=>{try{localStorage.cuteText=JSON.stringify(S)}catch{}};
+const say=s=>{const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1500)};
+const copy=async s=>{
+  s=brk(s);
+  let ok=false;
+  try{await navigator.clipboard.writeText(s);ok=true}catch{
+    const a=document.createElement('textarea');a.value=s;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px;height:1px';
+    document.body.append(a);a.select();a.setSelectionRange(0,s.length);try{ok=document.execCommand('copy')}catch{}a.remove()}
+  say(ok?'已複製 '+s.replace(/\n/g,' '):'無法自動複製，請長按文字手動複製');return ok};
+const push=()=>{if(hist[hist.length-1]!==last)hist.push(last);if(hist.length>60)hist.shift()};
+const set=(s,a,b)=>{push();typing=0;S.text=last=t.value=s;if(a!=null)t.setSelectionRange(a,b);readSel();bar();keep()};
+const readSel=()=>{sel=t.selectionStart<t.selectionEnd?[t.selectionStart,t.selectionEnd]:null};
+const src=()=>sel?t.value.slice(...sel):t.value;
+// text before its current decoration, so another one replaces it
+const base=s=>!S.stack&&S.raw&&S.raw.out===s?S.raw.raw:s;
+const bar=()=>{$('n').textContent=segs(t.value).length+' 字';$('undo').disabled=!hist.length;$('clear').disabled=$('save').disabled=$('copy').disabled=!t.value};
+const row=(name,v,btn)=>{items.push(v);const i=items.length-1;return `<div class="r"><button class="c" data-c="${i}" aria-label="複製 ${esc(name||v)}">${name?`<small>${esc(name)}</small>`:''}<span class="v">${esc(v)}</span></button><button class="a" data-${btn[0]}="${i}">${btn[1]}</button></div>`};
+const grid=(a,c='')=>`<div class="g ${c}">${a.map(s=>{items.push(s);return `<button data-s="${items.length-1}">${esc(s)}</button>`}).join('')}</div>`;
+const mode=()=>`<div class="mode"><button data-m="0" aria-pressed="${!S.ins}">點一下複製</button><button data-m="1" aria-pressed="${S.ins}">點一下插入文字</button></div>`;
+let sorting=false;
+// saved order first; categories added later follow in their default order
+const keys=(o,k)=>{const a=((S.order||{})[k]||[]).filter(c=>c in o);return [...a,...Object.keys(o).filter(c=>!a.includes(c))]};
+const cats=(o,cur,k)=>`<div class="cw"><div class="cats">${keys(o,k).map(c=>`<button data-${k}="${c}" aria-pressed="${c==cur}">${c}</button>`).join('')}</div><button class="sb" data-sort="1">排序</button></div>`;
+const SETS={1:[DG,'dg'],2:[SY,'cat'],3:[KA,'kat']};
+const sortView=()=>{const [o,k]=SETS[S.tab];return `<p class="hint">按住分類拖到想要的位置。</p><div class="sort" id="sort">${keys(o,k).map(c=>`<button data-n="${c}">${c}</button>`).join('')}</div><div class="sa"><button data-reset="1">恢復預設</button><button data-done="1">完成</button></div>`};
+const saveOrder=()=>{S.order={...S.order,[SETS[S.tab][1]]:[...$('sort').children].map(b=>b.dataset.n)};keep()};
+// neighbours move around the dragged chip, so it never leaves the page and keeps its touch
+const place=(el,to)=>{const a=[...el.parentNode.children],i=a.indexOf(el),j=a.indexOf(to);if(j>i)for(let n=i+1;n<=j;n++)el.before(a[n]);else for(let n=i-1;n>=j;n--)el.after(a[n])};
+let dr=null;
+const follow=e=>{const b=dr.el;b.style.transform='';const q=b.getBoundingClientRect();b.style.transform=`translate(${e.clientX-dr.x-q.left}px,${e.clientY-dr.y-q.top}px)`};
+m.addEventListener('pointerdown',e=>{const b=e.target.closest('#sort button');if(!b||dr||e.button)return;const q=b.getBoundingClientRect();dr={el:b,id:e.pointerId,x:e.clientX-q.left,y:e.clientY-q.top};try{b.setPointerCapture(e.pointerId)}catch{}b.classList.add('drag')});
+m.addEventListener('pointermove',e=>{if(!dr||e.pointerId!=dr.id)return;const to=document.elementFromPoint(e.clientX,e.clientY)?.closest('#sort button');if(to&&to!==dr.el)place(dr.el,to);follow(e)});
+for(const x of ['pointerup','pointercancel'])m.addEventListener(x,e=>{if(!dr||e.pointerId!=dr.id)return;dr.el.classList.remove('drag');dr.el.style.transform='';dr=null;if($('sort'))saveOrder()});
+m.addEventListener('keydown',e=>{const b=e.target.closest('#sort button'),d={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(!b||!d)return;e.preventDefault();const to=d<0?b.previousElementSibling:b.nextElementSibling;if(to){place(b,to);saveOrder()}});
+function draw(){
+  items=[];
+  $('tabs').innerHTML=TABS.map((x,i)=>`<button role="tab" data-t="${i}" aria-selected="${i==S.tab}">${x}</button>`).join('');
+  let h='';
+  if(sorting&&SETS[S.tab])h=sortView();
+  else if(S.tab<2){
+    const s=src()||'Cute 123',part=sel?`只轉換選取的「${esc(src().slice(0,12))}」。`:'';
+    if(S.tab==0){
+      const has=/[A-Za-z0-9]/.test(plain(s));
+      h=`<p class="hint">${has?part||'點字型就複製。選取部分文字，可以只換那一段。':'中文沒有對應的特殊字型，只有英文和數字會變。中文可以用「裝飾」。'}</p>`;
+      if(has)h+=F.map(f=>[f[0],conv(s,f)]).filter(x=>x[1]!==plain(s)).map(x=>row(...x,['a','套用'])).join('');
+    }else{const z=base(s);h=cats(DG,S.dg,'dg')+`<div class="mode"><button data-k="0" aria-pressed="${!S.stack}">換掉上一個裝飾</button><button data-k="1" aria-pressed="${S.stack}">繼續疊加</button></div>`+(part?`<p class="hint">${part}</p>`:'')+DG[S.dg].map(d=>row(d[0],d[1](z),['a','套用'])).join('')}
+  }else if(S.tab==4){
+    const o=brk(t.value),n=o.length;
+    h=`<div id="ig"><i></i><b>IG 個人簡介預覽</b><p>${esc(o)||'在上面打字，按 Enter 換行'}</p></div><button class="big" data-x="1">複製分行文字</button><p class="hint">${n} / 150 字元${n>150?`，超過簡介上限 ${n-150} 個`:''}。特殊字型一個字母可能算 2 個。</p><div class="mode">${BR.map((b,i)=>`<button data-b="${i}" aria-pressed="${S.br==i}">${b[0]}</button>`).join('')}</div><p class="hint">${BR[S.br][1]}</p><h2>貼到 IG</h2><ol class="how"><li>在這裡排好全部內容，再按複製。</li><li>到 IG 編輯個人檔案，把原本的簡介全部刪掉。</li><li>貼上後直接儲存，不要在 IG 裡再按 Enter。</li></ol>`;
+  }else if(S.tab==2)h=mode()+cats(SY,S.cat,'cat')+(S.cat=='分隔線'?grid(SY[S.cat],'l'):lay(SY[S.cat]));
+  else if(S.tab==3)h=mode()+cats(KA,S.kat,'kat')+[[KA[S.kat].filter(s=>segs(s).length<=15),'k f'],[KA[S.kat].filter(s=>segs(s).length>15),'l']].filter(x=>x[0].length).map(x=>grid(...x)).join('');
+  else{
+    h='<h2>收藏的文字</h2>'+(S.saved.length?S.saved.map((s,i)=>row('收藏 '+(i+1),s,['e','編輯']).replace(/<\/div>$/,`<button class="a" style="margin-left:6px" data-d="${items.length-1}">刪除</button></div>`)).join(''):'<p class="hint">組好一段文字後按上方的「收藏」，就會存在這支手機的瀏覽器裡。</p>');
+    h+='<h2>最近用過的符號</h2>'+(S.recent.length?mode()+lay(S.recent):'<p class="hint">用過的符號和顏文字會出現在這裡。</p>');
+  }
+  m.innerHTML=h;
+}
+const redo=()=>{if(S.tab<2||S.tab==4)draw()};
+t.addEventListener('input',()=>{if(Date.now()-typing>900)push();typing=Date.now();S.text=last=t.value;readSel();bar();keep();redo()});
+document.addEventListener('selectionchange',()=>{if(document.activeElement!==t)return;const a=String(sel);readSel();if(a!==String(sel))redo()});
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=+b.dataset.t;sorting=false;keep();draw();const y=document.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+$('undo').onclick=()=>{if(!hist.length)return;S.text=last=t.value=hist.pop();typing=0;sel=null;t.setSelectionRange(last.length,last.length);bar();keep();redo()};
+$('clear').onclick=()=>{set('',0,0);redo();t.focus()};
+$('copy').onclick=()=>copy(t.value);
+$('save').onclick=()=>{S.saved=[t.value,...S.saved.filter(x=>x!==t.value)].slice(0,50);keep();say('已收藏，在「我的」裡');if(S.tab==5)draw()};
+m.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.sort){sorting=true;draw()}
+  else if(d.done){sorting=false;draw()}
+  else if(d.reset){S.order={...S.order,[SETS[S.tab][1]]:[]};keep();draw()}
+  else if(d.c)copy(items[d.c]);
+  else if(d.a){const v=items[d.a],o=src();
+    if(S.tab==1)S.raw={out:v,raw:base(o)};
+    else if(S.raw&&S.raw.out===o){const f=F.find(f=>conv(o,f)===v);S.raw=f&&!f[2]?{out:v,raw:conv(S.raw.raw,f)}:null}
+    if(sel){const [a,z]=sel;set(t.value.slice(0,a)+v+t.value.slice(z),a,a+v.length)}else set(v,v.length,v.length);redo();say('已套用')}
+  else if(d.d){const v=items[d.d];S.saved=S.saved.filter(x=>x!==v);keep();draw()}
+  else if(d.x)copy(t.value);
+  else if(d.b){S.br=+d.b;keep();draw()}
+  else if(d.e){const v=items[d.e];set(v,v.length,v.length);say('已放回上面編輯')}
+  else if(d.m){S.ins=d.m=='1';keep();draw()}
+  else if(d.k){S.stack=d.k=='1';keep();draw()}
+  else if(d.cat||d.kat||d.dg){const x=m.querySelector('.cats').scrollLeft;if(d.cat)S.cat=d.cat;else if(d.kat)S.kat=d.kat;else S.dg=d.dg;keep();draw();m.querySelector('.cats').scrollLeft=x}
+  else if(d.s){
+    const v=items[d.s];S.recent=[v,...S.recent.filter(x=>x!==v)].slice(0,48);
+    if(S.ins){const a=t.selectionStart,z=t.selectionEnd,p=a+v.length;set(t.value.slice(0,a)+v+t.value.slice(z),p,p);say('已插入 '+v)}else copy(v);
+    keep()}
+};
+const start=d=>{if(d&&typeof d.text=='string')Object.assign(S,d);if(!SY[S.cat])S.cat='星星';if(!KA[S.kat])S.kat='開心';if(!DG[S.dg])S.dg='蝴蝶結';
+  // earlier version boxed every character; undo that in remembered text
+  const box=/\s*[［「]([^［］「」]{1,3})[］」]/gu;if((S.text.match(box)||[]).length>2&&!S.text.replace(box,'').trim())S.text=S.text.replace(box,'$1');t.value=last=S.text;t.setSelectionRange(last.length,last.length);bar();draw()};
+start();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d&&d.text!=null)start(d)});
+}
+</script>
+</body></html>
