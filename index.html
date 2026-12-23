@@ -762,7 +762,7 @@ function draw(){
     const s=src()||'Cute 123',part=sel?`只轉換選取的「${esc(src().slice(0,12))}」。`:'';
     if(S.tab==0){
       const has=/[A-Za-z0-9]/.test(P(s));
-      h=`<p class="hint">${has?part||'點字型就複製。選取部分文字，可以只換那一段。':'中文沒有對應的特殊字型，只有英文和數字會變。中文可以用「裝飾」。'}</p>`;
+      h=`<p class="hint">${has?part||'點字型就複製。選取部分文字，可以只換那一段。':'中文沒有對應的特殊字型，只有英文和數字會變。中文可以加「裝飾」，或到「圖片」換字體。'}</p>`;
       if(has)h=cats(FG,S.fg,'fg')+h+[...FA.filter(f=>S.pinF.includes(f[0])),...FG[S.fg].filter(f=>!S.pinF.includes(f[0]))].map(f=>[f[0],conv(s,f)]).filter(x=>x[1]!==P(s)).map(x=>row(...x,['a','套用'],1)).join('');
       h=rndCard()+h;
     }else{const z=base(s);h=cats(DG,S.dg,'dg')+`<div class="mode"><button data-k="0" aria-pressed="${!S.stack}">換掉上一個裝飾</button><button data-k="1" aria-pressed="${S.stack}">繼續疊加</button></div>`+(part?`<p class="hint">${part}</p>`:'')+DG[S.dg].map(d=>row(d[0],d[1](z),['a','套用'])).join('')}
@@ -866,7 +866,7 @@ const rndOut=()=>{const o=src()||'MR DESIGN',z=base(o),p=z!==o?S.raw.p??plain(z)
 const rndCard=()=>`<section class="rnd"><h2>隨機搭配</h2><p id="rv">${esc(rndOut().out)}</p><div class="ra"><button data-z="roll" class="big2">換一個</button><button data-z="rcopy">複製</button><button data-z="ruse">套用</button></div></section>`;
 
 /* ---------- text to picture ---------- */
-const IF=[['手寫','Iansui',400],['楷書','LXGW WenKai TC',700],['圓體','Huninn',400],['明體','Noto Serif TC',600],['古典明體','Cactus Classical Serif',400],['黑體','Noto Sans TC',700],['細圓黑','Chocolate Classical Sans',400],['麥克筆','LXGW Marker Gothic',400],['復古','WDXL Lubrifont TC',400]];
+const IF=[['手寫','Iansui',400],['楷書','LXGW WenKai TC',700],['圓體','Huninn',400],['明體','Noto Serif TC',600],['古典明體','Cactus Classical Serif',400],['黑體','Noto Sans TC',700],['細黑體','Chocolate Classical Sans',400],['麥克筆','LXGW Marker Gothic',400],['復古','WDXL Lubrifont TC',400]];
 const IC=[['深褐','#4a2326'],['磚紅','#a8362b'],['黑','#1c1a19'],['白','#ffffff'],['米','#f3e7cf'],['粉','#e58fa3'],['黃','#e9b43c'],['綠','#4f7355'],['藍','#3f6797'],['紫','#7f6a9c']];
 const BG=[['透明',''],['白','#ffffff'],['米白','#faf7ef'],['磚紅','#a8362b'],['粉','#f6d7dc'],['黑','#1c1a19']];
 const sw=(a,cur,k)=>`<div class="sw">${a.map(([n,c])=>`<button data-${k}="${c||'none'}" aria-label="${n}" aria-pressed="${c==cur}" class="${c?'':'no'}" style="background-color:${c||'#fff'}"></button>`).join('')}</div>`;
