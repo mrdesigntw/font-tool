@@ -98,13 +98,13 @@ h2{font-size:18px;font-weight:700;margin:22px 0 8px}main>h2:first-child{margin-t
 .r{position:relative;display:flex;align-items:center;margin-bottom:9px;padding:0 10px 0 14px;background:var(--paper);border:1px solid var(--line);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #c5a56640,0 2px 4px #6b4a2433}
 .r .c{flex:1;text-align:left;padding:10px 0;display:block}
 .r small{display:block;font-size:14px;color:var(--mid)}
-.r .v{font-size:21px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-family:"STIX Two Math",system-ui,var(--serif)}
+.r .v{font-size:21px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;display:block;max-height:4.2em;overflow:hidden;font-family:"STIX Two Math",system-ui,var(--serif)}
 .t0 .r .v{color:#9c3024}.r .c:active{opacity:.55}
 .r .a{flex:none;margin-left:10px;padding:0 13px;background:var(--soft)}
 .pf{flex:none;width:36px;font-size:20px;color:var(--gold)}.pf[aria-pressed=true]{color:var(--red)}.pf+.a{margin-left:2px}
 .t1 .r{padding:0;background:none;border:0;box-shadow:none}
 .t1 .r .v{font-size:18px}
-.t1 .r .c{--k:#ecd9b4;padding:9px 26px;text-align:center;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%);background:linear-gradient(#ffffff88,#fff0 22% 78%,#0000001c),linear-gradient(100deg,#0000000f,#ffffff77 28%,#0000000a 52%,#ffffff66 76%,#00000012),var(--k)}
+.t1 .r .c{--k:#ecd9b4;position:relative;padding:9px 26px;text-align:center}.t1 .r .c::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%);background:linear-gradient(#ffffff88,#fff0 22% 78%,#0000001c),linear-gradient(100deg,#0000000f,#ffffff77 28%,#0000000a 52%,#ffffff66 76%,#00000012),var(--k)}.t1 .r .c>*{position:relative;z-index:1}
 .t1 .r:nth-child(4n+2) .c{--k:#e2bb99}.t1 .r:nth-child(4n+3) .c{--k:#cfccaa}.t1 .r:nth-child(4n) .c{--k:#e8c79a}.t1 .r .a{background:var(--paper)}
 .mode{display:flex;gap:0;margin-bottom:12px;background:var(--paper);border:1px solid var(--line);border-radius:3px}
 .mode button{flex:1;padding:0 2px;font-size:15px}.mode button+button{border-left:1px solid #cdb27c66}
@@ -139,17 +139,17 @@ h2{font-size:18px;font-weight:700;margin:22px 0 8px}main>h2:first-child{margin-t
 .ft{padding-block:20px 70px;text-align:center;font-size:15px;color:#f3dfae}.ft p{margin:0}.ft a{display:inline-block;padding:10px 12px;color:inherit;text-underline-offset:4px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--paper);color:var(--ink);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #c5a56655,0 6px 18px #2d0a0688;padding:13px 24px;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .18s;z-index:9;visibility:hidden}
 #toast.on{transform:translate(-50%,0);visibility:visible}
-.rc{position:fixed;z-index:8;left:50%;bottom:0;width:236px;margin-left:-118px;padding:20px 22px 20px;background:var(--paper);text-align:center;box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px #c5a566,0 -5px 22px #2d0a0699;transform:translateY(110%);pointer-events:none;visibility:hidden}
+.rc{position:fixed;z-index:8;left:50%;bottom:0;width:236px;margin-left:-118px;padding:19px 22px 17px;background:var(--paper);text-align:center;box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 8px #c5a566,0 -5px 22px #2d0a0699;transform:translateY(110%);pointer-events:none;visibility:hidden}
 .rc.on{animation:rc 1.7s}@keyframes rc{0%{visibility:visible;transform:translateY(110%)}18%{transform:none;animation-timing-function:linear}82%{transform:none}100%{visibility:visible;transform:translateY(110%)}}
-.rc b{font:600 20px/1 "Cormorant Garamond",serif;letter-spacing:.08em}.rc p{margin:7px 0 8px;font:19px/1.4 "STIX Two Math",system-ui,sans-serif;color:#9c3024;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rc div{display:flex;align-items:center;justify-content:space-between;font-size:15px}
-.rc em{font-style:normal;font-size:14px;width:56px;height:56px;display:grid;place-items:center;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;color:#fbe9d2;background:radial-gradient(circle,#a03427 52%,#7d231b 55%,#b24a3b 61%,#8f2c21);box-shadow:0 3px 5px #3d0e0966;margin:-10px -3px -4px 0}
+.rc b{font:600 20px/1 "Cormorant Garamond",serif;letter-spacing:.08em}.rc p{margin:6px 0 9px;font:19px/1.4 "STIX Two Math",system-ui,sans-serif;color:#9c3024;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc em{font-style:normal;font-size:14px;width:56px;height:56px;display:grid;place-items:center;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;color:#fbe9d2;background:radial-gradient(circle,#a03427 52%,#7d231b 55%,#b24a3b 61%,#8f2c21);box-shadow:0 3px 5px #3d0e0966;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.rc.on{visibility:visible;transform:none}}
 </style>
 <div class="w"><div class="cab"><div class="inn" id="inn"><main id="m"></main></div><div id="fr"></div></div>
 <svg class="leg" preserveAspectRatio="none" viewBox="0 0 360 40" aria-hidden="true"><path fill="#f3e8d1" stroke="#c5a566" d="M.5 0h359v7c-6 3-9 8-11 15-1 7-3 13-7 17h-9c-1-9-3-19-14-22-18-4-36 3-56 3-32 0-46 14-82 14s-50-14-82-14c-20 0-38-7-56-3-11 3-13 13-14 22h-9c-4-4-6-10-7-17C10 15 7 10 .5 7z"/><path fill="none" stroke="#c5a566" d="M40 9c40-5 72 7 104 8M320 9c-40-5-72 7-104 8"/><g fill="#b8924a"><path d="M180 25c-4-4-6-9 0-17 6 8 4 13 0 17z"/><path d="M176 23c-9 2-15-1-18-7 8-2 14 1 18 7zM184 23c9 2 15-1 18-7-8-2-14 1-18 7z"/></g></svg></div>
 <div class="ft w"><p>MR DESIGN｜台北的香氛與玻璃手作工作室</p><a href="https://mrdesigntw.com/experiences" target="_blank" rel="noopener">看體驗課程</a><a href="https://lin.ee/20XPgPX" target="_blank" rel="noopener">LINE 預約</a><a href="https://www.instagram.com/mr.design.tw" target="_blank" rel="noopener">Instagram</a><a href="https://mrdesigntw.com" target="_blank" rel="noopener">官方網站</a></div>
 <div id="toast" role="status"></div>
-<div class="rc" id="rc" role="status"><b>MR DESIGN</b><p id="rt"></p><div><span id="rd"></span><em>已複製</em></div></div>
+<div class="rc" id="rc" role="status"><b>MR DESIGN</b><p id="rt"></p><em>已複製</em></div>
 <script>
 {
 const $=i=>document.getElementById(i),t=$('t'),m=$('m');
@@ -766,7 +766,7 @@ const hist=[];let last='',sel=null,items=[],tm,typing=0;
 const keep=()=>{try{localStorage.cuteText=JSON.stringify(S)}catch{}};
 const say=s=>{const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1500)};
 const play=e=>{e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
-const bill=s=>{$('toast').classList.remove('on');$('rt').textContent=s;const n=new Date();$('rd').textContent=[n.getFullYear(),n.getMonth()+1,n.getDate()].join('.');play($('rc'));donut('laugh',2000,'複製好了～')};
+const bill=s=>{$('toast').classList.remove('on');$('rt').textContent=s;play($('rc'));donut('laugh',2000,'複製好了～')};
 const copy=async(s,name)=>{
   s=brk(s);
   let ok=false;
@@ -789,7 +789,7 @@ const grow=()=>{const y=scrollY,b=t.closest('.bar');t.style.paddingTop=t.style.p
 const heart=()=>{const e=$('save'),y=!!t.value&&S.saved.includes(t.value);e.textContent=(y?'♥':'♡')+' 收藏';e.setAttribute('aria-pressed',y)};
 const bar=()=>{sign();heart();grow();$('n').textContent=segs(t.value).length+' 字';$('undo').disabled=!hist.length;$('clear').disabled=$('save').disabled=$('copy').disabled=!t.value};
 // cards preview the first lines that have something in them, so blank lines leave no hole
-const peek=v=>v.split('\n').filter(l=>l.replace(/[\s\u2800]/g,'')).join('\n');
+const peek=v=>{const l=v.split('\n').filter(l=>l.replace(/[\s\u2800]/g,''));return l.slice(0,3).join('\n')+(l.length>3?'…':'')};
 const row=(name,v,btn,pin)=>{items.push(v);const i=items.length-1;return `<div class="r"><button class="c" data-c="${i}" aria-label="複製 ${esc(name||v)}">${name?`<small>${esc(name)}</small>`:''}<span class="v">${esc(peek(v))}</span></button>${pin?`<button class="pf" data-pf="${esc(name)}" aria-label="釘選 ${esc(name)}" aria-pressed="${S.pinF.includes(name)}">${S.pinF.includes(name)?'★':'☆'}</button>`:''}<button class="a" data-${btn[0]}="${i}">${btn[1]}</button></div>`};
 const grid=(a,c='')=>`<div class="g ${c}">${a.map(s=>{items.push(s);return `<button data-s="${items.length-1}">${esc(s)}</button>`}).join('')}</div>`;
 const mode=()=>`<div class="mode">${['點一下複製','點一下插入','點一下釘選'].map((n,i)=>`<button data-m="${i}" aria-pressed="${S.md==i}">${n}</button>`).join('')}</div>`;
