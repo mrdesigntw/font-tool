@@ -82,7 +82,7 @@ main{padding-top:28px;padding-bottom:36px}
 #ig p{grid-column:1/-1;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.4 system-ui,sans-serif;min-height:63px}
 .big{width:100%;min-height:52px;border-radius:26px;background:var(--sun);color:#faf7ef;font-size:18px;margin-bottom:12px}
 .how{padding-left:1.3em;margin:4px 0 0}
-#m input{display:block;width:100%;height:46px;border:1.5px solid var(--line);border-radius:23px;padding:0 18px;background:var(--paper);color:var(--ink);font:16px "LXGW WenKai TC","PingFang TC",system-ui,sans-serif;-webkit-appearance:none}
+#m input:not([type=range]){display:block;width:100%;height:46px;border:1.5px solid var(--line);border-radius:23px;padding:0 18px;background:var(--paper);color:var(--ink);font:16px "LXGW WenKai TC","PingFang TC",system-ui,sans-serif;-webkit-appearance:none}
 #m input::placeholder{color:var(--mid);opacity:1}
 .sr{margin-bottom:10px}.ph{margin-top:4px!important;font-size:16px!important}#res .g+.cw{margin-top:16px}
 .rnd{border:1.5px solid var(--red);border-radius:18px;padding:14px 16px;margin:0 0 16px;background:var(--paper);text-align:center}.rnd h2{margin:0;font-size:16px;color:var(--red)}#rv{margin:8px 0 12px;font-size:22px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;max-height:5.6em;overflow:hidden;min-height:1.4em}
@@ -90,6 +90,7 @@ main{padding-top:28px;padding-bottom:36px}
 .pf{flex:none;width:40px;font-size:20px;color:var(--mid)}.pf[aria-pressed=true]{color:var(--red)}.pf+.a{margin-left:2px}
 #ib{border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:8px;min-height:170px;display:grid;place-items:center;background:var(--paper)}.pic .bar{position:relative}.pic #ib{position:sticky;top:8px;z-index:4;box-shadow:0 0 0 10px var(--bg)}#m #bk{margin-bottom:8px}#ib.ck{background:repeating-conic-gradient(#ded6c5 0 25%,#f3eee2 0 50%) 0 0/20px 20px}#ib img{display:block;max-width:100%;max-height:200px}#ib img:not([src]){visibility:hidden}
 .if{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.if button{height:52px;font-size:19px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}.if [aria-pressed=true]{border:2px solid var(--red);color:var(--red)}
+.op{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:15px}.op input{flex:1;height:44px;margin:0;accent-color:var(--red)}.op output{width:3em;text-align:right}
 .sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;height:44px;border-radius:50%;border:1px solid #b9aa90}.sw [aria-pressed=true]{outline:2.5px solid var(--red);outline-offset:2px}.sw .no{background-image:linear-gradient(45deg,#0000 47%,var(--red) 47% 53%,#0000 53%)}
 .tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.tp article,.tl{border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column}.tl{margin-bottom:12px}.tl .ra{margin:0}
 #m pre{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 system-ui,"PingFang TC",sans-serif;flex:1}.tp button{border-radius:22px;background:var(--soft)}
@@ -874,10 +875,11 @@ const BG=[['透明',''],['白','#ffffff'],['米白','#faf7ef'],['磚紅','#a8362
 const sw=(a,cur,k)=>`<div class="sw">${a.map(([n,c])=>`<button data-${k}="${c||'none'}" aria-label="${n}" aria-pressed="${c==cur}" class="${c?'':'no'}" style="background-color:${c||'#fff'}"></button>`).join('')}</div>`;
 const seg=(a,cur,k)=>`<div class="mode">${a.map((n,i)=>`<button data-${k}="${i}" aria-pressed="${i==cur}">${n}</button>`).join('')}</div>`;
 const framed=self!==top;
-const imgView=()=>`<div id="ib" class="${S.im.b?'':'ck'}"><img id="io" alt="文字圖片預覽"></div><p class="hint" id="ih">正在載入字體…</p>
+const opa=()=>S.im.o??100;
+const imgView=()=>`<div id="ib" class="${S.im.b&&opa()==100?'':'ck'}"><img id="io" alt="文字圖片預覽"></div><p class="hint" id="ih">正在載入字體…</p>
 <div class="ra">${framed?'':'<button data-z="isave" class="big2">儲存圖片</button>'}<button data-z="icopy"${framed?' class="big2"':''}>複製圖片</button></div>
 <h2>字體</h2><div class="if">${IF.map(([n,f,w],i)=>`<button data-if="${i}" aria-pressed="${S.im.f==i}" style="font-family:'${f}',sans-serif;font-weight:${w}">${n}</button>`).join('')}</div>
-<h2>文字顏色</h2>${sw(IC,S.im.c,'ic')}<h2>背景</h2>${sw(BG,S.im.b,'ibg')}
+<h2>文字顏色</h2>${sw(IC,S.im.c,'ic')}<h2>背景</h2>${sw(BG,S.im.b,'ibg')}${S.im.b?`<label class="op">不透明度<input id="op" type="range" min="10" max="100" step="5" value="${opa()}"><output id="ov">${opa()}%</output></label>`:''}
 <h2>效果</h2>${seg(['無','貼紙白邊','陰影'],S.im.e,'ie')}<h2>排列</h2>${seg(['置中','靠左','直排'],S.im.a,'ia')}`;
 let blob=null,busy=0,it;
 const fontCss=()=>{if($('fc'))return $('fc').ok;const l=document.createElement('link');l.id='fc';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+IF.map(([,f,w])=>'family='+f.replace(/ /g,'+')+(/Noto|WenKai/.test(f)?':wght@'+w:'')).join('&')+'&display=swap';l.ok=new Promise(r=>{l.onload=l.onerror=r;setTimeout(r,6000)});document.head.append(l);return l.ok};
@@ -896,7 +898,7 @@ async function paint(){
   const pad=fs*.55,lh=fs*1.4;
   cv.width=Math.ceil((vert?cols.length*fs*1.5:mw*k)+pad*2);cv.height=Math.ceil((vert?ch*fs*1.12:L.length*lh)+pad*2);
   font();x.textBaseline='middle';x.lineJoin='round';
-  if(S.im.b){x.fillStyle=S.im.b;x.fillRect(0,0,cv.width,cv.height)}
+  if(S.im.b){x.globalAlpha=opa()/100;x.fillStyle=S.im.b;x.fillRect(0,0,cv.width,cv.height);x.globalAlpha=1}
   const each=f=>{if(vert){x.textAlign='center';cols.forEach((c,i)=>c.forEach((g,j)=>f(g,cv.width-pad-(i+.5)*fs*1.5,pad+(j+.5)*fs*1.12)))}else{x.textAlign=S.im.a==1?'left':'center';L.forEach((l,i)=>f(l,S.im.a==1?pad:cv.width/2,pad+(i+.5)*lh))}};
   if(S.im.e==1){x.strokeStyle=S.im.c=='#ffffff'?'#4a2326':'#ffffff';x.lineWidth=fs*.2;each((g,a,b)=>x.strokeText(g,a,b))}
   if(S.im.e==2){x.fillStyle=S.im.c=='#ffffff'?'#00000066':S.im.c+'55';each((g,a,b)=>x.fillText(g,a+fs*.055,b+fs*.055))}
@@ -1001,7 +1003,7 @@ const extra=d=>{
   else if(d.z=='brest'){try{restore($('bk').value);keep();draw();say('已還原')}catch{say('備份碼不對，請整段重新複製')}}
   else return false;
   return true};
-m.addEventListener('input',e=>{if(e.target.id!='q')return;q=e.target.value;const k=S.tab==2?SY[S.cat]:KA[S.kat];if(q.trim())$('res').innerHTML=results();else{$('res').innerHTML=pins()+symBody()}});
+m.addEventListener('input',e=>{if(e.target.id=='op'){S.im={...S.im,o:+e.target.value};$('ov').textContent=opa()+'%';$('ib').className=opa()==100?'':'ck';keep();paintSoon();return}if(e.target.id!='q')return;q=e.target.value;const k=S.tab==2?SY[S.cat]:KA[S.kat];if(q.trim())$('res').innerHTML=results();else{$('res').innerHTML=pins()+symBody()}});
 const symBody=()=>S.tab==2?cats(SY,S.cat,'cat')+(S.cat=='分隔線'?grid(SY[S.cat],'l'):lay(SY[S.cat])):cats(KA,S.kat,'kat')+[[KA[S.kat].filter(s=>segs(s).length<=15),'k f'],[KA[S.kat].filter(s=>segs(s).length>15),'l']].filter(x=>x[0].length).map(x=>grid(...x)).join('');
 
 t.addEventListener('input',()=>{if(Date.now()-typing>900)push();typing=Date.now();S.text=last=t.value;readSel();bar();keep();redo()});
