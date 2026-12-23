@@ -129,7 +129,7 @@ h2{font-size:18px;font-weight:700;margin:22px 0 8px}main>h2:first-child{margin-t
 #ig i{width:56px;height:56px;border-radius:50%;background:url(donut-sit.webp) 32% 10%/190% no-repeat #e3c096;border:2px solid var(--gold)}#ig b{font-weight:500;align-self:center}
 #ig p{grid-column:1/-1;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.4 system-ui,sans-serif;min-height:63px}
 .big{width:100%;min-height:52px;border-radius:3px;font-size:18px;margin-bottom:12px}.how{padding-left:1.3em;margin:4px 0 0}
-#ib{border:1px solid var(--line);padding:12px;margin-bottom:8px;min-height:170px;display:grid;place-items:center;background:var(--paper)}.pic .bar{position:relative;top:0}.pic #ib{position:sticky;top:8px;z-index:4;box-shadow:0 0 0 10px var(--lin)}#m #bk{margin-bottom:8px}#ib.ck{background:repeating-conic-gradient(#e4dac6 0 25%,#f9f4e8 0 50%) 0 0/20px 20px}#ib img{display:block;max-width:100%;max-height:200px}#ib img:not([src]){visibility:hidden}
+#ib{border:1px solid var(--line);padding:12px;margin-bottom:8px;min-height:170px;display:grid;place-items:center;background:var(--paper)}.pic .bar{position:relative;top:0}.pic #ib{position:sticky;top:8px;z-index:4;box-shadow:0 0 0 10px var(--lin)}#m #bk{margin-bottom:8px}#ib.ck{background:repeating-conic-gradient(#e4dac6 0 25%,#f9f4e8 0 50%) 0 0/20px 20px}#ib,#ih{-webkit-user-select:none;user-select:none}#ib img{display:block;max-width:100%;max-height:200px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:default}#ib img:not([src]){visibility:hidden}
 .if{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.if button{height:54px;font-size:19px;border-radius:0;background:var(--paper);border:1px solid var(--line)}.if [aria-pressed=true]{background:var(--red);color:#fdf3da;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 4px #e2bf7a}
 .op{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:15px}label.op input{flex:1;height:44px;margin:0;accent-color:var(--red)}.op output{width:3em;text-align:right}
 .sw{display:flex;flex-wrap:wrap;gap:9px}.sw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);box-shadow:inset 0 0 0 2px #ffffff99}.sw [aria-pressed=true]{outline:2.5px solid var(--red);outline-offset:2px}.cp{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:conic-gradient(#e2574c,#e9b43c,#6fa35e,#4a90b8,#7f6a9c,#d1698f,#e2574c);display:grid;place-items:center;cursor:pointer}.cp::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c,#fdfbf5);border:2px solid #fdfbf5}.cp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}.cp:focus-within{outline:3px solid #2f5d7c;outline-offset:2px}.cp.on{outline:2.5px solid var(--red);outline-offset:2px}
@@ -969,7 +969,7 @@ async function paint(){
   if(S.im.e==2){x.fillStyle=light?'#00000066':S.im.c+'55';each((g,a,b)=>x.fillText(g,a+fs*.055,b+fs*.055))}
   x.fillStyle=S.im.c;each((g,a,b)=>x.fillText(g,a,b));
   const u=cv.toDataURL('image/png');blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  if(id!=busy||!$('io'))return;$('io').src=lastU=u;$('ih').textContent='手機上長按圖片也能儲存或複製。';
+  if(id!=busy||!$('io'))return;$('io').src=lastU=u;$('ih').textContent='按下面的按鈕就能存，也可以長按圖片。';
 }
 const paintSoon=()=>{clearTimeout(it);it=setTimeout(paint,150)};
 
