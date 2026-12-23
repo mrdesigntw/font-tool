@@ -130,11 +130,36 @@ const F=[
 ['圓角手繪',mk('ᗩᗷᑕᗪEᖴGᕼIᒍKᒪᗰᑎOᑭᑫᖇᔕTᑌᐯᗯ᙭Yᘔ','ᗩᗷᑕᗪEᖴGᕼIᒍKᒪᗰᑎOᑭᑫᖇᔕTᑌᐯᗯ᙭Yᘔ')],
 ['上下顛倒',mk('∀ᗺƆᗡƎℲ⅁HIſʞ˥WNOԀΌᴚS⊥∩ΛMX⅄Z','ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz'),1]
 ];
+// look-alike letters borrowed from other scripts. Many are real letters or currency signs, so they are not reversed by glyph (see S.fr)
+const both=a=>mk(a,a),WEAK=[
+['下標小字',mk(null,'ₐbcdₑfgₕᵢⱼₖₗₘₙₒₚqᵣₛₜᵤᵥwₓyz','₀₁₂₃₄₅₆₇₈₉')],
+['希臘風',both('αвс∂єƒgнιјкℓмησρqяѕтυνωχуz')],
+['彎勾',both('αɓƈԃҽϝɠԋιʝƙʅɱɳσρϙɾʂƚυʋɯxყȥ')],
+['捲尾',both('ąცƈɖɛʄɠɧıʝƙƖɱŋơ℘զཞʂɬųʋῳҳყʑ')],
+['泰文風',both('ค๒ς๔єŦɠђเјкɭ๓ภ๏ρợгรՇยงฬжყչ')],
+['貨幣風',both('₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ₴₮ɄV₩ӾɎⱫ')],
+['斜線字',both('ȺɃȻĐɆFǤĦƗɈꝀŁMNØⱣꝖɌSŦɄVWXɎƵ')],
+['彝文風',both('ꍏꌃꉓꀸꍟꎇꁅꃅꀤꀭꀘ꒒ꂵꈤꂦꉣꆰꋪꌗ꓄ꀎꃴꅏꊼꌩꁴ')],
+['切羅基風',both('ᎪᏴᏟᎠᎬFᏀᎻᏆᎫᏦᏞᎷNᎾᏢQᎡᏚᎢUᏙᎳXᎩᏃ')]
+];
+// first letter in one font, the rest of the word in another
+const mix=(a,b)=>{const A=F.find(f=>f[0]==a)[1],B=F.find(f=>f[0]==b)[1];return s=>s.replace(/[A-Za-z]+/g,w=>A[w[0].toUpperCase()]+[...w.slice(1).toLowerCase()].map(c=>B[c]||c).join(''))};
+const MIX=[['手寫＋小型大寫','粗手寫','小型大寫'],['細手寫＋細黑體','細手寫','細黑體'],['哥德＋小型大寫','粗哥德體','小型大寫'],['空心＋打字機','空心','打字機'],['黑圓圈＋小型大寫','黑圓圈','小型大寫'],['襯線粗體＋上標','襯線粗體','上標小字']].map(([n,a,b])=>[n,null,0,mix(a,b)]);
 // styled glyph back to plain, so styles can be swapped
 const back={};
 for(const [,o] of F)for(const k in o)if(o[k].codePointAt()>127&&!(o[k] in back))back[o[k]]=k;
+const FA=[...F,...WEAK,...MIX],pick=(...n)=>n.map(x=>FA.find(f=>f[0]==x));
+const FG={'全部':FA,
+'手寫優雅':pick('粗手寫','細手寫','哥德體','粗哥德體','襯線斜體','襯線粗斜體','空心'),
+'圈圈方框':pick('黑圓圈','白圓圈','黑方塊','白方塊','括號字'),
+'粗體斜體':pick('襯線粗體','襯線斜體','襯線粗斜體','細黑體','粗黑體','黑體斜體','黑體粗斜體','打字機','寬體'),
+'小字':pick('小型大寫','上標小字','下標小字'),
+'可愛異國':[...pick('圓角手繪','上下顛倒'),...WEAK.slice(1)],
+'混搭':MIX};
 const plain=s=>[...s].filter(c=>c!='\uFE0E').map(c=>back[c]||c).join('');
-const conv=(s,[,o,rev])=>{const a=[...plain(s)].map(c=>{const g=o[c]||c,n=g.codePointAt();return n>=0x1F170&&n<=0x1F189?g+'\uFE0E':g});return rev?a.reverse().join('').split('\n').reverse().join('\n'):a.join('')};
+// what the text was before the last font or decoration, used when that exact text is restyled
+const P=s=>S.fr&&S.fr.out===s?S.fr.raw:plain(s);
+const conv=(s,[,o,rev,fn])=>{if(fn)return fn(P(s));const a=[...P(s)].map(c=>{const g=o[c]||c,n=g.codePointAt();return n>=0x1F170&&n<=0x1F189?g+'\uFE0E':g});return rev?a.reverse().join('').split('\n').reverse().join('\n'):a.join('')};
 const segs=s=>self.Intl&&Intl.Segmenter?[...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(s)].map(x=>x.segment):[...s];
 const lines=f=>s=>s.split('\n').map(l=>l.trim()?f(l):l).join('\n');
 const join=x=>lines(l=>segs(l).join(x)),wrap=(a,b)=>lines(l=>a+l+b),each=(a,b='')=>lines(l=>segs(l).map(c=>c.trim()?a+c+b:c).join(''));
@@ -296,7 +321,7 @@ const W={
 };
 const DG={};
 for(const k in W)DG[k]=W[k].split('\n').map(x=>{const [a,b]=x.split('|');return ['',wrap(a,b.trim()?b:'')]});
-DG['字間底線']=[['字距拉開',join(' ')],['中間加點',join('・')],['中間加愛心',join('♡')],['中間加星星',join('⋆')],['底線',each('','\u0332')],['刪除線',each('','\u0336')],['波浪線',each('','\u0330')],['上方小點',each('','\u0307')],['直排',s=>segs(s.replace(/\n/g,'')).join('\n')]];
+DG['字間底線']=[['字距拉開',join(' ')],['中間加點',join('・')],['中間加愛心',join('♡')],['中間加星星',join('⋆')],['底線',each('','\u0332')],['刪除線',each('','\u0336')],['波浪線',each('','\u0330')],['上方小點',each('','\u0307')],['雙底線',each('','\u0333')],['斜線劃過',each('','\u0338')],['上方小圈',each('','\u030A')],['上方波浪',each('','\u0303')],['上方小叉',each('','\u033D')],['下方小星',each('','\u0359')],['直排',s=>segs(s.replace(/\n/g,'')).join('\n')]];
 const sp=s=>s.trim().split(/\s+/),ln=s=>s.trim().split('\n');
 const SY={
 '星星':sp('✧ ✦ ⟡ ☆ ★ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ⋆ ⭒ ⭑ ✡ ✢ ✣ ✤ ✥ ✱ ✲ ✳ ✴ ✵ ✶ ✷ ✸ ✹ ✺ ✻ ✼ ✽ ❇ ❈ ❉ ❊ ❋ ⁂ ⁎ ＊ 𖤐 ⊹ ₊ ˚ ° ｡ ﾟ ･ ꙳'),
@@ -671,7 +696,7 @@ const TABS=['字型','裝飾','符號','顏文字','分行','我的'];
 const BL='\u2800';
 const brk=s=>S.br==2||!s.includes('\n')?s:s.split('\n').map(l=>{l=l.replace(/[ \t\u3000]+$/,'').replace(/^[ \u3000]+/,x=>BL.repeat(x.length));return !l?BL:S.br==1&&!l.endsWith(BL)?l+BL:l}).join('\n');
 const BR=[['一般','空白行會保留，行尾多餘的空格會清掉。'],['加強','每一行結尾都多放一個隱形字元。「一般」貼上後還是黏在一起時再用，每行會多算 1 個字。'],['不處理','照原本打的內容複製。']];
-const S={text:'MR DESIGN',tab:0,cat:'星星',kat:'開心',ins:false,dg:'蝴蝶結',stack:false,raw:null,br:0,recent:[],saved:[],...(()=>{try{return JSON.parse(localStorage.cuteText)||{}}catch{return{}}})()};
+const S={text:'MR DESIGN',tab:0,cat:'星星',kat:'開心',ins:false,dg:'蝴蝶結',stack:false,raw:null,fr:null,fg:'全部',br:0,recent:[],saved:[],...(()=>{try{return JSON.parse(localStorage.cuteText)||{}}catch{return{}}})()};
 const hist=[];let last='',sel=null,items=[],tm,typing=0;
 const keep=()=>{try{localStorage.cuteText=JSON.stringify(S)}catch{}};
 const say=s=>{const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1500)};
@@ -696,7 +721,7 @@ let sorting=false;
 // saved order first; categories added later follow in their default order
 const keys=(o,k)=>{const a=((S.order||{})[k]||[]).filter(c=>c in o);return [...a,...Object.keys(o).filter(c=>!a.includes(c))]};
 const cats=(o,cur,k)=>`<div class="cw"><div class="cats">${keys(o,k).map(c=>`<button data-${k}="${c}" aria-pressed="${c==cur}">${c}</button>`).join('')}</div><button class="sb" data-sort="1">排序</button></div>`;
-const SETS={1:[DG,'dg'],2:[SY,'cat'],3:[KA,'kat']};
+const SETS={0:[FG,'fg'],1:[DG,'dg'],2:[SY,'cat'],3:[KA,'kat']};
 const sortView=()=>{const [o,k]=SETS[S.tab];return `<p class="hint">按住分類拖到想要的位置。</p><div class="sort" id="sort">${keys(o,k).map(c=>`<button data-n="${c}">${c}</button>`).join('')}</div><div class="sa"><button data-reset="1">恢復預設</button><button data-done="1">完成</button></div>`};
 const saveOrder=()=>{S.order={...S.order,[SETS[S.tab][1]]:[...$('sort').children].map(b=>b.dataset.n)};keep()};
 // neighbours move around the dragged chip, so it never leaves the page and keeps its touch
@@ -715,9 +740,9 @@ function draw(){
   else if(S.tab<2){
     const s=src()||'Cute 123',part=sel?`只轉換選取的「${esc(src().slice(0,12))}」。`:'';
     if(S.tab==0){
-      const has=/[A-Za-z0-9]/.test(plain(s));
+      const has=/[A-Za-z0-9]/.test(P(s));
       h=`<p class="hint">${has?part||'點字型就複製。選取部分文字，可以只換那一段。':'中文沒有對應的特殊字型，只有英文和數字會變。中文可以用「裝飾」。'}</p>`;
-      if(has)h+=F.map(f=>[f[0],conv(s,f)]).filter(x=>x[1]!==plain(s)).map(x=>row(...x,['a','套用'])).join('');
+      if(has)h=cats(FG,S.fg,'fg')+h+FG[S.fg].map(f=>[f[0],conv(s,f)]).filter(x=>x[1]!==P(s)).map(x=>row(...x,['a','套用'])).join('');
     }else{const z=base(s);h=cats(DG,S.dg,'dg')+`<div class="mode"><button data-k="0" aria-pressed="${!S.stack}">換掉上一個裝飾</button><button data-k="1" aria-pressed="${S.stack}">繼續疊加</button></div>`+(part?`<p class="hint">${part}</p>`:'')+DG[S.dg].map(d=>row(d[0],d[1](z),['a','套用'])).join('')}
   }else if(S.tab==4){
     const o=brk(t.value),n=o.length;
@@ -745,8 +770,10 @@ m.onclick=e=>{
   else if(d.reset){S.order={...S.order,[SETS[S.tab][1]]:[]};keep();draw()}
   else if(d.c)copy(items[d.c]);
   else if(d.a){const v=items[d.a],o=src();
-    if(S.tab==1)S.raw={out:v,raw:base(o)};
-    else if(S.raw&&S.raw.out===o){const f=F.find(f=>conv(o,f)===v);S.raw=f&&!f[2]?{out:v,raw:conv(S.raw.raw,f)}:null}
+    if(S.tab==1){const z=base(o),p=z!==o?S.raw.p??plain(z):P(o);S.raw={out:v,raw:z,p};S.fr={out:v,raw:DG[S.dg][d.a][1](p)}}
+    else{const f=FA.find(f=>conv(o,f)===v),p0=P(o);
+      if(S.raw&&S.raw.out===o){const p=S.raw.p??plain(S.raw.raw);S.raw=f&&!f[2]?{out:v,raw:conv(p,f),p}:null}
+      S.fr={out:v,raw:p0}}
     if(sel){const [a,z]=sel;set(t.value.slice(0,a)+v+t.value.slice(z),a,a+v.length)}else set(v,v.length,v.length);redo();say('已套用')}
   else if(d.d){const v=items[d.d];S.saved=S.saved.filter(x=>x!==v);keep();draw()}
   else if(d.x)copy(t.value);
@@ -754,13 +781,13 @@ m.onclick=e=>{
   else if(d.e){const v=items[d.e];set(v,v.length,v.length);say('已放回上面編輯')}
   else if(d.m){S.ins=d.m=='1';keep();draw()}
   else if(d.k){S.stack=d.k=='1';keep();draw()}
-  else if(d.cat||d.kat||d.dg){const x=m.querySelector('.cats').scrollLeft;if(d.cat)S.cat=d.cat;else if(d.kat)S.kat=d.kat;else S.dg=d.dg;keep();draw();m.querySelector('.cats').scrollLeft=x}
+  else if(d.cat||d.kat||d.dg||d.fg){const x=m.querySelector('.cats').scrollLeft;if(d.cat)S.cat=d.cat;else if(d.kat)S.kat=d.kat;else if(d.fg)S.fg=d.fg;else S.dg=d.dg;keep();draw();m.querySelector('.cats').scrollLeft=x}
   else if(d.s){
     const v=items[d.s];S.recent=[v,...S.recent.filter(x=>x!==v)].slice(0,48);
     if(S.ins){const a=t.selectionStart,z=t.selectionEnd,p=a+v.length;set(t.value.slice(0,a)+v+t.value.slice(z),p,p);say('已插入 '+v)}else copy(v);
     keep()}
 };
-const start=d=>{if(d&&typeof d.text=='string')Object.assign(S,d);if(!SY[S.cat])S.cat='星星';if(!KA[S.kat])S.kat='開心';if(!DG[S.dg])S.dg='蝴蝶結';
+const start=d=>{if(d&&typeof d.text=='string')Object.assign(S,d);if(!SY[S.cat])S.cat='星星';if(!KA[S.kat])S.kat='開心';if(!DG[S.dg])S.dg='蝴蝶結';if(!FG[S.fg])S.fg='全部';
   // earlier version boxed every character; undo that in remembered text
   const box=/\s*[［「]([^［］「」]{1,3})[］」]/gu;if((S.text.match(box)||[]).length>2&&!S.text.replace(box,'').trim())S.text=S.text.replace(box,'$1');t.value=last=S.text;t.setSelectionRange(last.length,last.length);bar();draw()};
 start();
