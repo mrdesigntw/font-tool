@@ -146,6 +146,7 @@ const F=[
 ];
 // look-alike letters borrowed from other scripts. Many are real letters or currency signs, so they are not reversed by glyph (see S.fr)
 const both=a=>mk(a,a),WEAK=[
+['小型大寫（全部）',both('ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ')],
 ['下標小字',mk(null,'ₐbcdₑfgₕᵢⱼₖₗₘₙₒₚqᵣₛₜᵤᵥwₓyz','₀₁₂₃₄₅₆₇₈₉')],
 ['希臘風',both('αвс∂єƒgнιјкℓмησρqяѕтυνωχуz')],
 ['彎勾',both('αɓƈԃҽϝɠԋιʝƙʅɱɳσρϙɾʂƚυʋɯxყȥ')],
@@ -163,12 +164,12 @@ const MIX=[['手寫＋小型大寫','粗手寫','小型大寫'],['細手寫＋�
 const back={};
 for(const [,o] of F)for(const k in o)if(o[k].codePointAt()>127&&!(o[k] in back))back[o[k]]=k;
 // everyday fonts first, hard-to-read ones last
-const FO='粗手寫 細手寫 小型大寫 粗黑體 襯線粗體 空心 打字機 襯線斜體 襯線粗斜體 黑體斜體 黑體粗斜體 細黑體 寬體 上標小字 手寫＋小型大寫 細手寫＋細黑體 哥德＋小型大寫 空心＋打字機 黑圓圈＋小型大寫 襯線粗體＋上標 黑圓圈 白圓圈 白方塊 黑方塊 圓角手繪 粗哥德體 哥德體 括號字 下標小字 上下顛倒 彎勾 捲尾 希臘風 泰文風 斜線字 貨幣風 彝文風 切羅基風'.split(' ');
+const FO='粗手寫 細手寫 小型大寫（全部） 小型大寫 粗黑體 襯線粗體 空心 打字機 襯線斜體 襯線粗斜體 黑體斜體 黑體粗斜體 細黑體 寬體 上標小字 手寫＋小型大寫 細手寫＋細黑體 哥德＋小型大寫 空心＋打字機 黑圓圈＋小型大寫 襯線粗體＋上標 黑圓圈 白圓圈 白方塊 黑方塊 圓角手繪 粗哥德體 哥德體 括號字 下標小字 上下顛倒 彎勾 捲尾 希臘風 泰文風 斜線字 貨幣風 彝文風 切羅基風'.split(' ');
 const FA=[...F,...WEAK,...MIX].sort((a,b)=>FO.indexOf(a[0])-FO.indexOf(b[0])),pick=(...n)=>n.map(x=>FA.find(f=>f[0]==x));
 const FG={'全部':FA,
 '手寫優雅':pick('粗手寫','細手寫','空心','襯線斜體','襯線粗斜體','粗哥德體','哥德體'),
 '粗體斜體':pick('粗黑體','襯線粗體','打字機','襯線斜體','襯線粗斜體','黑體斜體','黑體粗斜體','細黑體','寬體'),
-'小字':pick('小型大寫','上標小字','下標小字'),
+'小字':pick('小型大寫（全部）','小型大寫','上標小字','下標小字'),
 '圈圈方框':pick('黑圓圈','白圓圈','白方塊','黑方塊','括號字'),
 '混搭':MIX,
 '可愛異國':pick('圓角手繪','彎勾','捲尾','希臘風','泰文風','上下顛倒','斜線字','貨幣風','彝文風','切羅基風')};
@@ -764,7 +765,7 @@ function draw(){
     if(S.tab==0){
       const has=/[A-Za-z0-9]/.test(P(s));
       h=`<p class="hint">${has?part||'點字型就複製。選取部分文字，可以只換那一段。':'中文沒有對應的特殊字型，只有英文和數字會變。中文可以加「裝飾」，或到「圖片」換字體。'}</p>`;
-      if(has)h=cats(FG,S.fg,'fg')+h+[...FA.filter(f=>S.pinF.includes(f[0])),...FG[S.fg].filter(f=>!S.pinF.includes(f[0]))].map(f=>[f[0],conv(s,f)]).filter(x=>x[1]!==P(s)).map(x=>row(...x,['a','套用'],1)).join('');
+      if(has)h=cats(FG,S.fg,'fg')+h+[...FA.filter(f=>S.pinF.includes(f[0])),...FG[S.fg].filter(f=>!S.pinF.includes(f[0]))].map(f=>[f[0],conv(s,f)]).filter((x,i,a)=>x[1]!==P(s)&&a.findIndex(y=>y[1]===x[1])==i).map(x=>row(...x,['a','套用'],1)).join('');
       h=rndCard()+h;
     }else{const z=base(s);h=cats(DG,S.dg,'dg')+`<div class="mode"><button data-k="0" aria-pressed="${!S.stack}">換掉上一個裝飾</button><button data-k="1" aria-pressed="${S.stack}">繼續疊加</button></div>`+(part?`<p class="hint">${part}</p>`:'')+DG[S.dg].map(d=>row(d[0],d[1](z),['a','套用'])).join('')}
   }else if(S.tab==6)h=imgView();
@@ -860,7 +861,7 @@ const results=()=>{const a=find(q);return a.length?`<p class="hint">找到 ${a.l
 const symView=body=>searchBox()+mode()+`<div id="res">${q.trim()?results():pins()+body}</div>`;
 
 /* ---------- random pairing ---------- */
-const RF='粗手寫 細手寫 小型大寫 粗黑體 襯線粗體 空心 打字機 襯線斜體 襯線粗斜體 手寫＋小型大寫 細手寫＋細黑體 空心＋打字機 哥德＋小型大寫 襯線粗體＋上標 圓角手繪 黑圓圈 彎勾'.split(' '),RD=['愛心','星星','蝴蝶結','花草','月亮天空','翅膀皇冠','括號','線條箭頭','動物'];
+const RF='粗手寫 細手寫 小型大寫（全部） 粗黑體 襯線粗體 空心 打字機 襯線斜體 襯線粗斜體 手寫＋小型大寫 細手寫＋細黑體 空心＋打字機 哥德＋小型大寫 襯線粗體＋上標 圓角手繪 黑圓圈 彎勾'.split(' '),RD=['愛心','星星','蝴蝶結','花草','月亮天空','翅膀皇冠','括號','線條箭頭','動物'];
 let rn=null;const any=a=>a[Math.floor(Math.random()*a.length)];
 const roll=()=>{const k=any(RD);rn={f:any(RF),k,i:Math.floor(Math.random()*DG[k].length)}};roll();
 const rndOut=()=>{const o=src()||'MR DESIGN',z=base(o),p=z!==o?S.raw.p??plain(z):P(o),f=FA.find(f=>f[0]==rn.f),D=DG[rn.k][rn.i][1],c=f[3]?f[3](p):[...p].map(x=>f[1][x]||x).join('');return {out:D(c),raw:c,p,plain:D(p)}};
